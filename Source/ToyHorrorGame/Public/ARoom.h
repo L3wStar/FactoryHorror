@@ -2,6 +2,8 @@
 
 #pragma once
 
+
+#include <string>
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "ARoom.generated.h"
@@ -14,6 +16,10 @@ class TOYHORRORGAME_API AARoom : public AActor
 public:	
 	// Sets default values for this actor's properties
 	AARoom();
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		FString door = " ";
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		bool isPlaced = 0;
 
 protected:
 	// Called when the game starts or when spawned

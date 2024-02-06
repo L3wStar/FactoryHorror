@@ -7,8 +7,7 @@
 #include <string>
 #include <ctime>
 
-
-
+#include "ARoom.h"
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "RoomGenerator.generated.h"
@@ -35,12 +34,13 @@ public:
     int sizeX = 1;
     int sizeY = 1;
     vector<coordinateType> wallType;
-    roomType(int sizeX, int sizeY, int numDoors)
+    TSubclassOf<AARoom> roomUnreal;
+    roomType(int sizeX, int sizeY, int numDoors, TSubclassOf<AARoom> roomUnreal)
     {
         this->sizeX = sizeX;
         this->sizeY = sizeY;
         this->numDoors = numDoors;
-
+        this->roomUnreal = roomUnreal;
         coordinateType newWall;
         for (int y = 0; y < sizeY; y++)
         {
@@ -71,13 +71,27 @@ public:
 	// Sets default values for this actor's properties
 	ARoomGenerator();
 
+
+    vector<roomType> allRooms;
     coordinateType grid[31][31];
     vector<int> doorX;
     vector<int> doorY;
-    roomType oneByOne{ 1, 1, 1 };
+    roomType oneByOne{ 1, 1, 1, roomSmall};
 
     void randomRoom(vector<roomType> rooms);
     int addToGrid(roomType room, int startX, int startY, int minDoors);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomSmall;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomMedium;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomLarge;
+
+    
+
 
 protected:
 	// Called when the game starts or when spawned
