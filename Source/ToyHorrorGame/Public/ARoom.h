@@ -4,6 +4,7 @@
 
 
 #include <string>
+#include <vector>
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "ARoom.generated.h"
@@ -17,7 +18,13 @@ public:
 	// Sets default values for this actor's properties
 	AARoom();
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-		FString door = " ";
+		FString door1 = "";
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		FString door2 = "";
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		FString door3 = "";
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		FString door4 = "";
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 		bool isPlaced = 0;
 

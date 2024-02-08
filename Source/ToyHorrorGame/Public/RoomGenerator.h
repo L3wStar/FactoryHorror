@@ -76,7 +76,6 @@ public:
     coordinateType grid[31][31];
     vector<int> doorX;
     vector<int> doorY;
-    roomType oneByOne{ 1, 1, 1, roomSmall};
 
     void randomRoom(vector<roomType> rooms);
     int addToGrid(roomType room, int startX, int startY, int minDoors);
