@@ -19,7 +19,7 @@ void ARoomGenerator::randomRoom(vector<roomType> rooms)
     int roomPlaced = 1;
     int roomDirection = 0;
     int failed = 0;
-    roomType oneByOne{ 1, 1, 1, roomSmall };
+    roomType oneByOne{ 1, 1, 4, roomSmall };
 
     roomDirection = rand();
 
@@ -165,6 +165,7 @@ void ARoomGenerator::randomRoom(vector<roomType> rooms)
                     {
                         for (int i = 4; i > 0; i--)
                         {
+                            
                             roomPlaced = addToGrid(oneByOne, doorX[0], doorY[0], i);
                             if (roomPlaced == 0)
                             {
@@ -327,7 +328,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                     {
                         if (grid[y][x + 1].placeHolder == 0)
                         {
-                            //roomString.push_back("n" + yString);
+                            roomString.push_back("n" + yString);
 
                             grid[y][x + 1].placeHolder = 7;
                             doors++;
@@ -336,7 +337,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                         }
                         else if (grid[y][x + 1].placeHolder > 1 && grid[y][x + 1].placeHolder % 7 != 0)
                         {
-                            //roomString.push_back("n" + yString);
+                            roomString.push_back("n" + yString);
                             //spawn door east
                             grid[y][x + 1].placeHolder = grid[y][x + 1].placeHolder * 7;
                             doors++;
@@ -351,7 +352,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                     {
                         if (grid[y][x - 1].placeHolder == 0)
                         {
-                           // roomString.push_back("s" + yString);
+                            roomString.push_back("s" + yString);
                             grid[y][x - 1].placeHolder = 3;
                             doors++;
                             doorX.insert(doorX.end() - 1, x - 1);
@@ -359,7 +360,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                         }
                         else if (grid[y][x - 1].placeHolder > 1 && grid[y][x - 1].placeHolder % 3 != 0)
                         {
-                           // roomString.push_back("s" + yString);
+                            roomString.push_back("s" + yString);
                             //spawn door west
                             grid[y][x - 1].placeHolder = grid[y][x - 1].placeHolder * 3;
                             doors++;
@@ -375,7 +376,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                     {
                         if (grid[y + 1][x].placeHolder == 0)
                         {
-                           // roomString.push_back("e" + xString);
+                            roomString.push_back("e" + xString);
                             grid[y + 1][x].placeHolder = 5;
                             doors++;
                             doorX.insert(doorX.end() - 1, x);
@@ -383,7 +384,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                         }
                         else if (grid[y + 1][x].placeHolder > 1 && grid[y + 1][x].placeHolder % 5 != 0)
                         {
-                           // roomString.push_back("e" + xString);
+                            roomString.push_back("e" + xString);
                             //spawn door south
                             grid[y + 1][x].placeHolder = grid[y + 1][x].placeHolder * 5;
                             doors++;
@@ -399,7 +400,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                     {
                         if (grid[y - 1][x].placeHolder == 0)
                         {
-                           // roomString.push_back("w" + xString);
+                            roomString.push_back("w" + xString);
                             grid[y - 1][x].placeHolder = 2;
                             doors++;
                             doorX.insert(doorX.end() - 1, x);
@@ -407,7 +408,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                         }
                         else if (grid[y - 1][x].placeHolder > 1 && grid[y - 1][x].placeHolder % 2 != 0)
                         {
-                           // roomString.push_back("w" + xString);
+                            roomString.push_back("w" + xString);
                             //spawn door north
                             grid[y - 1][x].placeHolder = grid[y - 1][x].placeHolder * 2;
                             doors++;
@@ -420,13 +421,18 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
 
         }
         if (minDoors > doorPossibilities)
-            isOverlap = 1;;
+        {
+            minDoors--;
+            if(minDoors == 0)
+                isOverlap = 1;
+        }
+            
     }
     if (isFailed == 1)
     {
         isOverlap = 0;
     }
-    else if (isOverlap == 0)
+    else if (isOverlap == 0 && isFailed == 0)
     {
         FVector Location((startX * 400.0f)-6000, (startY * 400.0f)-6000, 0.0f);
         FRotator Rotation(0.0f, 0.0f, 0.0f);
@@ -470,10 +476,10 @@ void ARoomGenerator::BeginPlay()
     /*allRooms.push_back(twoByThree);
     allRooms.push_back(threeByTwo);*/
     allRooms.push_back(twoByTwo);
-    roomType oneByOne{ 1, 1, 1, roomSmall };
+    roomType oneByOne{ 1, 1, 2, roomSmall };
    /* allRooms.push_back(oneByTwo);
     allRooms.push_back(twoByOne);*/
-    //allRooms.push_back(oneByOne);
+    allRooms.push_back(oneByOne);
 
     doorY.push_back(15);
     doorX.push_back(15);
