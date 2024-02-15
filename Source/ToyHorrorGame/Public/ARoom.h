@@ -26,6 +26,17 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 		FString door4 = "";
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		FString door5 = "";
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		FString door6 = "";
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		FString door7 = "";
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		FString door8 = "";
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		FString door9 = "";
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 		bool isPlaced = 0;
 
 protected:

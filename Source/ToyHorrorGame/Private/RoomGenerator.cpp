@@ -263,6 +263,11 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
 
     while (doors < minDoors && isOverlap == 0)
     {
+        int doorRatio = 0;
+        if (doorPossibilities < room.numDoors)
+            doorRatio = 1;
+        else
+            doorRatio = doorPossibilities / room.numDoors;
         for (int y = startY; y < (startY + room.sizeY); y++)
         {
             for (int x = startX; x < (startX + room.sizeX); x++)
@@ -284,7 +289,6 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                         //spawn door north
                         doors++;
                     }
-
 
                     if (grid[y][x].placeHolder % 3 == 0)
                     {
@@ -310,15 +314,6 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                     grid[y][x].placeHolder = 1;
 
                 }
-
-
-
-                int doorRatio = 0;
-                if (doorPossibilities < room.numDoors)
-                    doorRatio = 1;
-                else
-                    doorRatio = doorPossibilities / room.numDoors;
-
 
                 // chooses whether to spawn door
                 if (x == startX + (room.sizeX - 1) && doors < room.numDoors && x < 28)
@@ -449,6 +444,16 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                 NewRoom->door3 = roomString[i];
             if (i == 3)
                 NewRoom->door4 = roomString[i];
+            if (i == 4)
+                NewRoom->door5 = roomString[i];
+            if (i == 5)
+                NewRoom->door6 = roomString[i];
+            if (i == 6)
+                NewRoom->door7 = roomString[i];
+            if (i == 7)
+                NewRoom->door8 = roomString[i];
+            if (i == 8)
+                NewRoom->door9 = roomString[i];
         }
         
     }
