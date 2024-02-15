@@ -476,22 +476,33 @@ void ARoomGenerator::BeginPlay()
     //room types
     //could make it where roooms are added after a number of rooms have spawned using a counter
     
-    roomType startRoom{ 1, 1, 4, roomSmall };
+    roomType startRoom{ 1, 1, 4, roomStart };
    /* roomType oneByTwo{ 1, 2, 2 };
-    roomType twoByOne{ 2, 1,2 };*/
-    roomType threeByThree{ 3, 3, 3, roomLarge };
-    roomType twoByTwo{ 2, 2, 2, roomMedium };
-    /*roomType twoByThree{ 2, 3, 3 };
-    roomType threeByTwo{ 3, 2, 3 };*/
-    allRooms.push_back(threeByThree);
-    /*allRooms.push_back(twoByThree);
-    allRooms.push_back(threeByTwo);*/
-    allRooms.push_back(twoByTwo);
-    roomType oneByOne{ 1, 1, 2, roomSmall };
-   /* allRooms.push_back(oneByTwo);
+    roomType twoByOne{ 2, 1,2 };
+    roomType twoByThree{ 2, 3, 3 };
+    roomType threeByTwo{ 3, 2, 3 };
+    allRooms.push_back(twoByThree);
+    allRooms.push_back(threeByTwo);
+    allRooms.push_back(oneByTwo);
     allRooms.push_back(twoByOne);*/
+    roomType threeByThree{ 3, 3, 3, roomLarge };
+    roomType threeByThree1{ 3, 3, 3, roomLarge1 };
+    roomType threeByThree2{ 3, 3, 3, roomLarge2 };
+    roomType twoByTwo{ 2, 2, 2, roomMedium };
+    roomType twoByTwo1{ 2, 2, 2, roomMedium1 };
+    roomType twoByTwo2{ 2, 2, 2, roomMedium2 };
+    roomType oneByOne{ 1, 1, 2, roomSmall };
+    roomType oneByOne1{ 1, 1, 2, roomSmall1 };
+    roomType oneByOne2{ 1, 1, 2, roomSmall2 };
+    allRooms.push_back(threeByThree);
+    allRooms.push_back(threeByThree1);
+    allRooms.push_back(threeByThree2);
+    allRooms.push_back(twoByTwo);
+    allRooms.push_back(twoByTwo1);
+    allRooms.push_back(twoByTwo2);
     allRooms.push_back(oneByOne);
-
+    allRooms.push_back(oneByOne1);
+    allRooms.push_back(oneByOne2);
     doorY.push_back(15);
     doorX.push_back(15);
     addToGrid(startRoom, 15, 15, 4);

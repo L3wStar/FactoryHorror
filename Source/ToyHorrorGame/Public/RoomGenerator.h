@@ -81,13 +81,27 @@ public:
     int addToGrid(roomType room, int startX, int startY, int minDoors);
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomStart;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         TSubclassOf<AARoom> roomSmall;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomSmall1;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomSmall2;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         TSubclassOf<AARoom> roomMedium;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomMedium1;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomMedium2;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         TSubclassOf<AARoom> roomLarge;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomLarge1;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> roomLarge2;
 
     
 
