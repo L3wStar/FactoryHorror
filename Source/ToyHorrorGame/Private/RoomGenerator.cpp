@@ -454,6 +454,12 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                 NewRoom->door8 = roomString[i];
             if (i == 8)
                 NewRoom->door9 = roomString[i];
+            if (i == 9)
+                NewRoom->door10 = roomString[i];
+            if (i == 10)
+                NewRoom->door11 = roomString[i];
+            if (i == 11)
+                NewRoom->door12 = roomString[i];
         }
         
     }
