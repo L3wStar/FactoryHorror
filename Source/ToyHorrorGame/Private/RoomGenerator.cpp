@@ -486,11 +486,12 @@ void ARoomGenerator::BeginPlay()
     //room types
     //could make it where roooms are added after a number of rooms have spawned using a counter
     
-    /*roomType oneByTwo{1, 2, 2};
-    roomType twoByOne{ 2, 1,2 };
-    roomType twoByThree{ 2, 3, 3 };
-    roomType threeByTwo{ 3, 2, 3 };*/
-
+    roomType oneByTwo{1, 2, 2, oneXTwo};
+    roomType twoByOne{ 2, 1, 2, twoXOne};
+    roomType oneByThree{ 1, 3, 2, oneXThree };
+    roomType threeByOne{ 3, 1, 2, threeXOne };
+    roomType threeByTwo{ 3, 2, 3, threeXTwo };
+    roomType twoByThree{ 2, 3, 3, twoXThree };
     roomType startRoom{ 1, 1, 4, roomStart };
     roomType threeByThree{ 3, 3, 3, roomLarge };
     roomType threeByThree1{ 3, 3, 3, roomLarge1 };
@@ -501,20 +502,23 @@ void ARoomGenerator::BeginPlay()
     roomType oneByOne{ 1, 1, 2, roomSmall };
     roomType oneByOne1{ 1, 1, 2, roomSmall1 };
     roomType oneByOne2{ 1, 1, 2, roomSmall2 };
+    roomType fiveByFive{ 5, 5, 3, fiveXFive };
     allRooms.push_back(threeByThree);
-    allRooms.push_back(threeByThree1);
-    allRooms.push_back(threeByThree2);
+    //allRooms.push_back(threeByThree1);
+    //allRooms.push_back(threeByThree2);
     allRooms.push_back(twoByTwo);
-    allRooms.push_back(twoByTwo1);
-    allRooms.push_back(twoByTwo2);
+    //allRooms.push_back(twoByTwo1);
+   // allRooms.push_back(twoByTwo2);
     allRooms.push_back(oneByOne);
-    allRooms.push_back(oneByOne1);
-    allRooms.push_back(oneByOne2);
-
-    /* allRooms.push_back(twoByThree);
+    //allRooms.push_back(oneByOne1);
+    //allRooms.push_back(oneByOne2);
+    allRooms.push_back(twoByThree);
     allRooms.push_back(threeByTwo);
     allRooms.push_back(oneByTwo);
-    allRooms.push_back(twoByOne);*/
+    allRooms.push_back(twoByOne);
+    allRooms.push_back(oneByThree);
+    allRooms.push_back(threeByOne);
+    allRooms.push_back(fiveByFive);
     doorY.push_back(15);
     doorX.push_back(15);
     addToGrid(startRoom, 15, 15, 4);

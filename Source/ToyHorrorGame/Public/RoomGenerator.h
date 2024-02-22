@@ -102,8 +102,20 @@ public:
         TSubclassOf<AARoom> roomLarge1;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         TSubclassOf<AARoom> roomLarge2;
-
-    
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> twoXThree;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> threeXTwo;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> oneXTwo;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> twoXOne;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> threeXOne;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> oneXThree;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> fiveXFive;
 
 
 protected:
