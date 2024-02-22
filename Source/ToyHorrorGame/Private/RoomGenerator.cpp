@@ -197,8 +197,6 @@ void ARoomGenerator::randomRoom(vector<roomType> rooms)
         randomRoom(allRooms);
 }
 
-
-
 int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoors)
 {
     int doorPossibilities = 0;
@@ -456,6 +454,22 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                 NewRoom->door11 = roomString[i];
             if (i == 11)
                 NewRoom->door12 = roomString[i];
+            if (i == 12)
+                NewRoom->door13 = roomString[i];
+            if (i == 13)
+                NewRoom->door14 = roomString[i];
+            if (i == 14)
+                NewRoom->door15 = roomString[i];
+            if (i == 15)
+                NewRoom->door16 = roomString[i];
+            if (i == 16)
+                NewRoom->door17 = roomString[i];
+            if (i == 17)
+                NewRoom->door18 = roomString[i];
+            if (i == 18)
+                NewRoom->door19 = roomString[i];
+            if (i == 19)
+                NewRoom->door20 = roomString[i];
         }
         
     }
@@ -472,15 +486,12 @@ void ARoomGenerator::BeginPlay()
     //room types
     //could make it where roooms are added after a number of rooms have spawned using a counter
     
-    roomType startRoom{ 1, 1, 4, roomStart };
-   /* roomType oneByTwo{ 1, 2, 2 };
+    /*roomType oneByTwo{1, 2, 2};
     roomType twoByOne{ 2, 1,2 };
     roomType twoByThree{ 2, 3, 3 };
-    roomType threeByTwo{ 3, 2, 3 };
-    allRooms.push_back(twoByThree);
-    allRooms.push_back(threeByTwo);
-    allRooms.push_back(oneByTwo);
-    allRooms.push_back(twoByOne);*/
+    roomType threeByTwo{ 3, 2, 3 };*/
+
+    roomType startRoom{ 1, 1, 4, roomStart };
     roomType threeByThree{ 3, 3, 3, roomLarge };
     roomType threeByThree1{ 3, 3, 3, roomLarge1 };
     roomType threeByThree2{ 3, 3, 3, roomLarge2 };
@@ -499,6 +510,11 @@ void ARoomGenerator::BeginPlay()
     allRooms.push_back(oneByOne);
     allRooms.push_back(oneByOne1);
     allRooms.push_back(oneByOne2);
+
+    /* allRooms.push_back(twoByThree);
+    allRooms.push_back(threeByTwo);
+    allRooms.push_back(oneByTwo);
+    allRooms.push_back(twoByOne);*/
     doorY.push_back(15);
     doorX.push_back(15);
     addToGrid(startRoom, 15, 15, 4);
