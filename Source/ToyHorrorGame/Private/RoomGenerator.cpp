@@ -193,7 +193,7 @@ void ARoomGenerator::randomRoom(vector<roomType> rooms)
         failed = 0;
         roomDirection++;
     } while (roomPlaced == 1);
-    if ((doorX[0] != 15) || (doorY[0] != 15))
+    if ((doorX[0] != mapSize + 2) || (doorY[0] != mapSize + 2))
         randomRoom(allRooms);
 }
 
@@ -215,7 +215,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
             isFailed = 1;
         }
     }
-    if (startX + (room.sizeX - 1) < 29 && startX > 1 && startY + (room.sizeY - 1) < 29 && startY > 1)
+    if (startX + (room.sizeX - 1) < (((mapSize + 2)*2)-1) && startX > 1 && startY + (room.sizeY - 1) < (((mapSize + 2) * 2) - 1) && startY > 1)
     {
         if (isOverlap == 0)
         {
@@ -228,7 +228,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                         isOverlap = 1;
 
                     // checks how many sides are open
-                    if (x == startX + (room.sizeX - 1) && doors < room.numDoors && x < 28)
+                    if (x == startX + (room.sizeX - 1) && doors < room.numDoors && x < ((mapSize +1)*2))
                     {
                         if (grid[y][x + 1].placeHolder != 1)
                             doorPossibilities++;
@@ -238,7 +238,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                         if (grid[y][x - 1].placeHolder != 1)
                             doorPossibilities++;
                     }
-                    if (y == startY + (room.sizeY - 1) && doors < room.numDoors && y < 28)
+                    if (y == startY + (room.sizeY - 1) && doors < room.numDoors && y < ((mapSize + 1) * 2))
                     {
                         if (grid[y + 1][x].placeHolder != 1)
                             doorPossibilities++;
@@ -314,7 +314,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                 }
 
                 // chooses whether to spawn door
-                if (x == startX + (room.sizeX - 1) && doors < room.numDoors && x < 28)
+                if (x == startX + (room.sizeX - 1) && doors < room.numDoors && x < ((mapSize + 1) * 2))
                 {
                     int chance = rand() % doorRatio;
                     if (chance == 0)
@@ -359,7 +359,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
                     }
 
                 }
-                if (y == startY + (room.sizeY - 1) && doors < room.numDoors && y < 28)
+                if (y == startY + (room.sizeY - 1) && doors < room.numDoors && y < ((mapSize + 1) * 2))
                 {
 
                     int chance = rand() % doorRatio;
@@ -423,7 +423,7 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
     }
     else if (isOverlap == 0 && isFailed == 0)
     {
-        FVector Location((startX * 400.0f)-6000, (startY * 400.0f)-6000, 0.0f);
+        FVector Location((startX * 400.0f)-((mapSize+2)*400), (startY * 400.0f) - ((mapSize + 2) * 400), 0.0f);
         FRotator Rotation(0.0f, 0.0f, 0.0f);
         FActorSpawnParameters SpawnInfo;
         NewRoom = GetWorld()->SpawnActor<AARoom>(room.roomUnreal, Location, Rotation, SpawnInfo);
@@ -519,9 +519,9 @@ void ARoomGenerator::BeginPlay()
     allRooms.push_back(oneByThree);
     allRooms.push_back(threeByOne);
     allRooms.push_back(fiveByFive);
-    doorY.push_back(15);
-    doorX.push_back(15);
-    addToGrid(startRoom, 15, 15, 4);
+    doorY.push_back(mapSize + 2);
+    doorX.push_back(mapSize + 2);
+    addToGrid(startRoom, mapSize + 2, mapSize + 2, 4);
     randomRoom(allRooms);
 }
 

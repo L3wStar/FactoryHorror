@@ -73,13 +73,15 @@ public:
 
 
     vector<roomType> allRooms;
-    coordinateType grid[31][31];
+    coordinateType grid[151][151];
     vector<int> doorX;
     vector<int> doorY;
 
     void randomRoom(vector<roomType> rooms);
     int addToGrid(roomType room, int startX, int startY, int minDoors);
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        int mapSize = 13;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         TSubclassOf<AARoom> roomStart;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
