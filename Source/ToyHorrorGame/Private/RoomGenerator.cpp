@@ -492,7 +492,7 @@ void ARoomGenerator::BeginPlay()
     roomType threeByOne{ 3, 1, 2, threeXOne };
     roomType threeByTwo{ 3, 2, 3, threeXTwo };
     roomType twoByThree{ 2, 3, 3, twoXThree };
-    roomType startRoom{ 1, 1, 4, roomStart };
+    roomType startRoom{ 3, 3, 4, roomStart };
     roomType threeByThree{ 3, 3, 3, roomLarge };
     roomType threeByThree1{ 3, 3, 3, roomLarge1 };
     roomType threeByThree2{ 3, 3, 3, roomLarge2 };
@@ -521,7 +521,7 @@ void ARoomGenerator::BeginPlay()
     allRooms.push_back(fiveByFive);
     doorY.push_back(mapSize + 2);
     doorX.push_back(mapSize + 2);
-    addToGrid(startRoom, mapSize + 2, mapSize + 2, 4);
+    addToGrid(startRoom, mapSize + 1, mapSize + 1, 4);
     //hallways around startRoom
     //addToGrid(oneByThree, mapSize + 2, mapSize + 3, 2);
     //addToGrid(threeByOne, mapSize + 3, mapSize + 2, 2);
