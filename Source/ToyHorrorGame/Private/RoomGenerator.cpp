@@ -522,6 +522,10 @@ void ARoomGenerator::BeginPlay()
     doorY.push_back(mapSize + 2);
     doorX.push_back(mapSize + 2);
     addToGrid(startRoom, mapSize + 2, mapSize + 2, 4);
+    addToGrid(oneByThree, mapSize + 2, mapSize + 3, 2);
+    addToGrid(threeByOne, mapSize + 3, mapSize + 2, 2);
+    addToGrid(oneByThree, mapSize + 2, mapSize - 1, 2);
+    addToGrid(threeByOne, mapSize - 1, mapSize + 2, 2);
     randomRoom(allRooms);
 }
 

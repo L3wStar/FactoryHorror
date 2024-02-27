@@ -73,7 +73,7 @@ public:
 
 
     vector<roomType> allRooms;
-    coordinateType grid[151][151];
+    coordinateType grid[103][103];
     vector<int> doorX;
     vector<int> doorY;
 
