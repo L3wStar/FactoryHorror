@@ -20,7 +20,7 @@ public:
 
     virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Health", meta = (AllowPrivateAccess = "true"))
+    UFUNCTION(BlueprintCallable, Category = "Character")
     virtual void death();
 
 protected:
