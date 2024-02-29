@@ -14,23 +14,17 @@ public:
 
         void death() override;
 
+        void MoveXAxis(float InputValue) override;
+        void MoveYAxis(float InputValue) override;
 protected:
     virtual void BeginPlay() override;
 
-    UFUNCTION(BlueprintCallable)
-        void MoveHead(float Rate);
-
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Mesh")
         class USkeletalMeshComponent* MainCharacterMesh;
-
-    // Mouse movement sensitivity for turning and looking up
-    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Mouse")
-        float baseMouseSensitivity;
 
 private:
     UPROPERTY()
         UInputComponent* PlayerInputComponent;
 
-    // Function to bind input axes
-    void BindInputActions();
+
 };
