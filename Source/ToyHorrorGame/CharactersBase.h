@@ -16,6 +16,9 @@ public:
 protected:
     virtual void BeginPlay() override;
 
+    void EnhancedInputMove(const FInputActionValue& Value);
+
+
 public:
     virtual void Tick(float DeltaTime) override;
 
