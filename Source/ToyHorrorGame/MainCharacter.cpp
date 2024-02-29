@@ -15,31 +15,13 @@ void AMainCharacter::BeginPlay()
     Super::BeginPlay();
 }
 
+void AMainCharacter::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime); // Call the base class Tick
+    // Additional Tick logic for AMainCharacter
+}
+
 void AMainCharacter::death()
 {
     
-}
-
-
-void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
-{
-    Super::SetupPlayerInputComponent(PlayerInputComponent);
-
-    PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
-    PlayerInputComponent->BindAxis("MoveF&B", this, &ACharactersBase::MoveXAxis);
-    PlayerInputComponent->BindAxis("MoveL&R", this, &ACharactersBase::MoveYAxis);
-
-
-}
-
-void AMainCharacter::MoveXAxis(float InputValue)
-{
-    FVector ForwardDirection = GetActorForwardVector();
-    AddMovementInput(ForwardDirection, InputValue);
-}
-
-void AMainCharacter::MoveYAxis(float InputValue)
-{
-    FVector RightDirection = GetActorRightVector();
-    AddMovementInput(RightDirection, InputValue);
 }

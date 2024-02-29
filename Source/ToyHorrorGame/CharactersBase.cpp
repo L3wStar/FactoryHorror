@@ -1,5 +1,6 @@
 #include "CharactersBase.h"
 #include "Camera/CameraComponent.h"
+#include "EnhancedInput/Public/EnhancedInputComponent.h"
 
 ACharactersBase::ACharactersBase()
 {
@@ -20,13 +21,16 @@ void ACharactersBase::Tick(float DeltaTime)
 }
 
 void ACharactersBase::death()
+{}
+
+void ACharactersBase::SetupPlayerInputComponent(UInputComponent * PlayerInputComponent)
 {
+    Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+    PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharactersBase::Jump);
 }
 
-void ACharactersBase::MoveXAxis(float InputValue)
-{
-}
+/////////////////////////////////////////////////////////
+////////                                         ////////
+/////////////////////////////////////////////////////////
 
-void ACharactersBase::MoveYAxis(float InputValue)
-{
-}

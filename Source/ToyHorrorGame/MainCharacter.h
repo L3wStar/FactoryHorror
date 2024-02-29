@@ -14,17 +14,17 @@ public:
 
         void death() override;
 
-        void MoveXAxis(float InputValue) override;
-        void MoveYAxis(float InputValue) override;
 protected:
-    virtual void BeginPlay() override;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Mesh")
         class USkeletalMeshComponent* MainCharacterMesh;
 
 private:
-    UPROPERTY()
-        UInputComponent* PlayerInputComponent;
 
+    virtual void BeginPlay() override;
+
+    virtual void Tick(float DeltaTime) override;
+
+protected:
 
 };
