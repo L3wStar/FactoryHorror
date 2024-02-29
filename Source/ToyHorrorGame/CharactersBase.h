@@ -16,7 +16,7 @@ public:
 protected:
     virtual void BeginPlay() override;
 
-    void EnhancedInputMove(const FInputActionValue& Value);
+    virtual void EnhancedInputMove(const FInputActionValue& Value);
 
 
 public:
