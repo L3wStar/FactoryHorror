@@ -81,6 +81,9 @@ public:
     int addToGrid(roomType room, int startX, int startY, int minDoors);
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+    bool startSpawn = 0;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         int mapSize = 13;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         TSubclassOf<AARoom> roomStart;
