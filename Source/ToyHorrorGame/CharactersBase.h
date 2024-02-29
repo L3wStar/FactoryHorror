@@ -27,4 +27,5 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Health", meta = (AllowPrivateAccess = "true"))
         float Health;
 
+
 };

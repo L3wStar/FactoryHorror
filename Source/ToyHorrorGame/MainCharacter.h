@@ -25,9 +25,12 @@ protected:
 
     // Mouse movement sensitivity for turning and looking up
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Mouse")
-        float baseMouseSensitivity = 45.0f;
+        float baseMouseSensitivity;
 
 private:
     UPROPERTY()
         UInputComponent* PlayerInputComponent;
+
+    // Function to bind input axes
+    void BindInputActions();
 };
