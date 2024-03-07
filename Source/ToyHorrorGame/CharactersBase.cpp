@@ -40,27 +40,41 @@ void ACharactersBase::death()
 }
 
 
-
 // Setup player input bindings. This function is overridden from ACharacter.
 void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
     // Always call the base class SetupPlayerInputComponent first!
     Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+    // Attempt to get the APlayerController from the Controller property.
+    if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
+    {
+        // Attempt to get the UEnhancedInputLocalPlayerSubsystem for the current player.
+        if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
+        {
+            // Add the input mapping context with a priority of 0.
+            // Ensure you have a valid reference to your inputMappingContext variable here.
+            Subsystem->AddMappingContext(inputMapping, 0);
+        }
+    }
+
+
     // Bind the jump action. When the "Jump" input is pressed, the ACharactersBase::Jump function is called.
     PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharactersBase::Jump);
 
     // Attempt to cast the PlayerInputComponent to UEnhancedInputComponent, which supports enhanced input actions.
-    UEnhancedInputComponent* enhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
-
-    // If the cast is successful, bind the enhanced input actions to their respective functions.
-    if (enhancedInputComponent)
+    if (UEnhancedInputComponent* enhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
     {
+        // Bind the enhanced input actions to their respective functions.
+        // These bindings listen for Triggered events and then call the respective methods.
         enhancedInputComponent->BindAction(inputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
         enhancedInputComponent->BindAction(inputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
         enhancedInputComponent->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
     }
+
+    
 }
+
 
 // Function to handle movement based on input values. This translates input into character movement.
 void ACharactersBase::Move(const FInputActionValue& InputValue)

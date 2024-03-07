@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "InputActionValue.h"
 #include "InputAction.h"
 #include "CharactersBase.generated.h"
 
@@ -25,7 +26,6 @@ public:
     // Called every frame. DeltaTime is the time elapsed since the last frame.
     virtual void Tick(float DeltaTime) override;
 
-    // A BlueprintCallable function that can be called from Blueprints. 
     // This function is intended to handle the character's death logic.
     UFUNCTION(BlueprintCallable, Category = "Character")
     virtual void death();
@@ -38,33 +38,30 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Health", meta = (AllowPrivateAccess = "true"))
     float Health;
 
-    // Reference to the camera component. Editable in Blueprints.
     // This camera is typically used to control the player's viewpoint.
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
     class UCameraComponent* Camera;
 
-    // Reference to the input mapping context for enhanced input actions. 
+
     // Allows for binding actions like jumping, moving, looking, etc.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enhanced Input")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
     UInputMappingContext* inputMapping;
 
     // Input action for jumping. Configurable.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enhanced Input")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
     UInputAction* inputToJumping;
 
     // Input action for movement. This allows the character to move around in the game world.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enhanced Input")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
     UInputAction* inputToMovement;
 
     // Input action for looking around. This changes the direction the character is facing.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enhanced Input")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
     UInputAction* inputToLooking;
 
-    // Function to handle movement based on input values. This should translate input
     // into character movement, typically on the horizontal plane.
     virtual void Move(const FInputActionValue& InputValue);
 
-    // Function to handle looking around based on input values. This adjusts the character's
     // view direction, typically by modifying the camera's rotation.
     virtual void Look(const FInputActionValue& InputValue);
 
