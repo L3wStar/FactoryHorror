@@ -12,21 +12,19 @@ class TOYHORRORGAME_API AMainCharacter : public ACharactersBase
 public:
     AMainCharacter();
 
-    void death() override;
+        void death() override;
 
 protected:
-    virtual void BeginPlay() override;
-
-    void MoveHead(float Rate);
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Mesh")
         class USkeletalMeshComponent* MainCharacterMesh;
 
-    // Mouse movement sensitivity for turning and looking up
-    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Mouse")
-        float baseMouseSensitivity = 45.0f;
-
 private:
-    UInputComponent* PlayerInputComponent;
+
+    virtual void BeginPlay() override;
+
+    virtual void Tick(float DeltaTime) override;
+
+protected:
+
 };
- 

@@ -6,25 +6,22 @@ AMainCharacter::AMainCharacter()
     : ACharactersBase() 
 {
     Health = 100;
+   // baseMouseSensitivity = 45.0f;
+
 }
 
 void AMainCharacter::BeginPlay()
 {
     Super::BeginPlay();
+}
 
-    PlayerInputComponent->BindAxis("MoveHead", this, &AMainCharacter::MoveHead);
+void AMainCharacter::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime); // Call the base class Tick
+    // Additional Tick logic for AMainCharacter
 }
 
 void AMainCharacter::death()
 {
     
-}
-
-void AMainCharacter::MoveHead(float Rate)
-{
-    // Calculate delta rotation based on mouse input
-    FRotator DeltaRotation(Rate * baseMouseSensitivity * GetWorld()->GetDeltaSeconds(), Rate * baseMouseSensitivity * GetWorld()->GetDeltaSeconds(), 0);
-
-    // Rotate the head mesh or bone directly
-    MainCharacterMesh->AddLocalRotation(DeltaRotation);
 }
