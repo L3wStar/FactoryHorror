@@ -519,10 +519,10 @@ void ARoomGenerator::Tick(float DeltaTime)
         //allRooms.push_back(threeByThree2);
         allRooms.push_back(twoByTwo);
         //allRooms.push_back(twoByTwo1);
-       // allRooms.push_back(twoByTwo2);
+        //allRooms.push_back(twoByTwo2);
         allRooms.push_back(oneByOne);
         allRooms.push_back(oneByOne1);
-        //allRooms.push_back(oneByOne2);
+        allRooms.push_back(oneByOne2);
         allRooms.push_back(twoByThree);
         allRooms.push_back(threeByTwo);
         allRooms.push_back(oneByTwo);
