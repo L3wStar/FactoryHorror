@@ -26,5 +26,6 @@ private:
     virtual void Tick(float DeltaTime) override;
 
 protected:
+    virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 };
