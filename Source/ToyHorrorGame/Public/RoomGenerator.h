@@ -7,6 +7,7 @@
 #include <string>
 #include <ctime>
 
+#include "EngineUtils.h"
 #include "ARoom.h"
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
@@ -71,17 +72,26 @@ public:
 	// Sets default values for this actor's properties
 	ARoomGenerator();
 
-
     vector<roomType> allRooms;
     coordinateType grid[103][103];
     vector<int> doorX;
     vector<int> doorY;
-
+    bool shouldR = 1;
+  
+    TArray<AActor*> roomList;
     void randomRoom(vector<roomType> rooms);
+    
     int addToGrid(roomType room, int startX, int startY, int minDoors);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+    bool canSpawn = 0;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
     bool startSpawn = 0;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+    int roomCount = 0;
+
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         int mapSize = 13;

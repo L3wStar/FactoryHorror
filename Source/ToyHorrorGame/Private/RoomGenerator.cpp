@@ -11,6 +11,8 @@ ARoomGenerator::ARoomGenerator()
 
 }
 
+
+
 void ARoomGenerator::randomRoom(vector<roomType> rooms)
 {
     int roomNum = 0;
@@ -196,6 +198,8 @@ void ARoomGenerator::randomRoom(vector<roomType> rooms)
     if ((doorX[0] != mapSize + 2) || (doorY[0] != mapSize + 2))
         randomRoom(allRooms);
 }
+
+
 
 int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoors)
 {
@@ -427,7 +431,8 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
         FRotator Rotation(0.0f, 0.0f, 0.0f);
         FActorSpawnParameters SpawnInfo;
         NewRoom = GetWorld()->SpawnActor<AARoom>(room.roomUnreal, Location, Rotation, SpawnInfo);
-
+        roomList.Add(NewRoom);
+        roomCount++;
         for (int i = 0; i < roomString.size(); i++)
         {
             if (i == 0)
@@ -496,6 +501,7 @@ void ARoomGenerator::Tick(float DeltaTime)
 
     if (startSpawn)
     {
+        canSpawn = 0;
         startSpawn = 0;
         roomType oneByTwo{ 1, 2, 2, oneXTwo };
         roomType twoByOne{ 2, 1, 2, twoXOne };
@@ -539,5 +545,19 @@ void ARoomGenerator::Tick(float DeltaTime)
         //addToGrid(oneByThree, mapSize + 2, mapSize - 1, 2);
         //addToGrid(threeByOne, mapSize - 1, mapSize + 2, 2);
         randomRoom(allRooms);
+
+
+        if (shouldR)
+        {
+            for (int i = 0; roomList.Num() > i; i++)
+            {
+                roomList[i]->Destroy();
+            }
+            shouldR = 0;
+            roomList.Empty();
+            startSpawn = 1;
+        }
+        canSpawn = 1;
     }
+    
 }
