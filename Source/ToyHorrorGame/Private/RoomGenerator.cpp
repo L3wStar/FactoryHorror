@@ -483,25 +483,10 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
     return isOverlap;
 }
 
-// Called when the game starts or when spawned
-void ARoomGenerator::BeginPlay()
+bool ARoomGenerator::isBigEnough()
 {
-	Super::BeginPlay();
-    srand((int)time(0));
-    //room types
-    //could make it where roooms are added after a number of rooms have spawned using a counter
-    
-    
-}
-
-// Called every frame
-void ARoomGenerator::Tick(float DeltaTime)
-{
-    Super::Tick(DeltaTime);
-
     if (startSpawn)
     {
-        canSpawn = 0;
         startSpawn = 0;
         roomType oneByTwo{ 1, 2, 2, oneXTwo };
         roomType twoByOne{ 2, 1, 2, twoXOne };
@@ -547,17 +532,37 @@ void ARoomGenerator::Tick(float DeltaTime)
         randomRoom(allRooms);
 
 
-        if (shouldR)
+        if (roomList.Num() < (mapSize*mapSize))
         {
             for (int i = 0; roomList.Num() > i; i++)
             {
                 roomList[i]->Destroy();
             }
-            shouldR = 0;
             roomList.Empty();
-            startSpawn = 1;
+            isSize = 0;
         }
-        canSpawn = 1;
+        else
+            isSize = 1;
     }
+    return isSize;
+}
+
+// Called when the game starts or when spawned
+void ARoomGenerator::BeginPlay()
+{
+	Super::BeginPlay();
+    srand((int)time(0));
+    //room types
+    //could make it where roooms are added after a number of rooms have spawned using a counter
+    
+    
+}
+
+// Called every frame
+void ARoomGenerator::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime);
+
+   
     
 }
