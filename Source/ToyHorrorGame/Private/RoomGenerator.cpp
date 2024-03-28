@@ -11,6 +11,8 @@ ARoomGenerator::ARoomGenerator()
 
 }
 
+
+
 void ARoomGenerator::randomRoom(vector<roomType> rooms)
 {
     int roomNum = 0;
@@ -196,6 +198,8 @@ void ARoomGenerator::randomRoom(vector<roomType> rooms)
     if ((doorX[0] != mapSize + 2) || (doorY[0] != mapSize + 2))
         randomRoom(allRooms);
 }
+
+
 
 int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoors)
 {
@@ -427,7 +431,8 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
         FRotator Rotation(0.0f, 0.0f, 0.0f);
         FActorSpawnParameters SpawnInfo;
         NewRoom = GetWorld()->SpawnActor<AARoom>(room.roomUnreal, Location, Rotation, SpawnInfo);
-
+        roomList.Add(NewRoom);
+        roomCount++;
         for (int i = 0; i < roomString.size(); i++)
         {
             if (i == 0)
@@ -478,22 +483,8 @@ int ARoomGenerator::addToGrid(roomType room, int startX, int startY, int minDoor
     return isOverlap;
 }
 
-// Called when the game starts or when spawned
-void ARoomGenerator::BeginPlay()
+bool ARoomGenerator::isBigEnough()
 {
-	Super::BeginPlay();
-    srand((int)time(0));
-    //room types
-    //could make it where roooms are added after a number of rooms have spawned using a counter
-    
-    
-}
-
-// Called every frame
-void ARoomGenerator::Tick(float DeltaTime)
-{
-    Super::Tick(DeltaTime);
-
     if (startSpawn)
     {
         startSpawn = 0;
@@ -539,5 +530,39 @@ void ARoomGenerator::Tick(float DeltaTime)
         //addToGrid(oneByThree, mapSize + 2, mapSize - 1, 2);
         //addToGrid(threeByOne, mapSize - 1, mapSize + 2, 2);
         randomRoom(allRooms);
+
+
+        if (roomList.Num() < (mapSize*mapSize))
+        {
+            for (int i = 0; roomList.Num() > i; i++)
+            {
+                roomList[i]->Destroy();
+            }
+            roomList.Empty();
+            isSize = 0;
+        }
+        else
+            isSize = 1;
     }
+    return isSize;
+}
+
+// Called when the game starts or when spawned
+void ARoomGenerator::BeginPlay()
+{
+	Super::BeginPlay();
+    srand((int)time(0));
+    //room types
+    //could make it where roooms are added after a number of rooms have spawned using a counter
+    
+    
+}
+
+// Called every frame
+void ARoomGenerator::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime);
+
+   
+    
 }
