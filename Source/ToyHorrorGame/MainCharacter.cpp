@@ -23,7 +23,7 @@ void AMainCharacter::SetupPlayerInputComponent(class UInputComponent* PlayerInpu
     {
         Input->BindAction(inputToMovement, ETriggerEvent::Triggered, this, &AMainCharacter::Move);
         Input->BindAction(inputToLooking, ETriggerEvent::Triggered, this, &AMainCharacter::Look);
-        Input->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &AMainCharacter::Jump);
+        //Input->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &AMainCharacter::Jump);
     }
 }
 
