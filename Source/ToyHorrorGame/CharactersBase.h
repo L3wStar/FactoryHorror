@@ -35,8 +35,11 @@ public:
 
 protected:
     // Health property of the character. Editable in the Unreal Editor and readable in Blueprints.
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Health", meta = (AllowPrivateAccess = "true"))
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta = (AllowPrivateAccess = "true"))
     float Health;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina", meta = (AllowPrivateAccess = "true"))
+    float Stamina;
 
     // This camera is typically used to control the player's viewpoint.
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))

@@ -7,6 +7,8 @@ AMainCharacter::AMainCharacter()
     : ACharactersBase() 
 {
     Health = 100;
+    Stamina = 100;
+
    // baseMouseSensitivity = 45.0f;
 
 }
