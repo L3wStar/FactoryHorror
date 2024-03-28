@@ -76,15 +76,17 @@ public:
     coordinateType grid[103][103];
     vector<int> doorX;
     vector<int> doorY;
-    bool shouldR = 1;
   
     TArray<AActor*> roomList;
     void randomRoom(vector<roomType> rooms);
     
     int addToGrid(roomType room, int startX, int startY, int minDoors);
 
+    UFUNCTION(BlueprintCallable)
+    bool isBigEnough();
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-    bool canSpawn = 0;
+    bool isSize = 0;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
     bool startSpawn = 0;
