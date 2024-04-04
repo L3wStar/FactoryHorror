@@ -70,6 +70,9 @@ void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
         enhancedInputComponent->BindAction(inputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
         enhancedInputComponent->BindAction(inputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
         enhancedInputComponent->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
+        enhancedInputComponent->BindAction(inputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Slide);
+        enhancedInputComponent->BindAction(inputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Crouch);
+        enhancedInputComponent->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Sprint);
     }
 
     
@@ -113,4 +116,16 @@ void ACharactersBase::Look(const FInputActionValue& InputValue)
         // Add pitch (vertical rotation) input based on the Y component of the input vector.
         AddControllerPitchInput(InputVector.Y);
     }
+}
+
+void ACharactersBase::Sprint(const FInputActionValue& InputValue)
+{
+}
+
+void ACharactersBase::Crouch(const FInputActionValue& InputValue)
+{
+}
+
+void ACharactersBase::Slide(const FInputActionValue& InputValue)
+{
 }

@@ -62,10 +62,32 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
     UInputAction* inputToLooking;
 
+    // Input action for looking around. This changes the direction the character is facing.
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
+    UInputAction* inputToSprinting;
+
+    // Input action for looking around. This changes the direction the character is facing.
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
+    UInputAction* inputToCrouching;
+
+    // Input action for looking around. This changes the direction the character is facing.
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
+    UInputAction* inputToSliding;
+
+
     // into character movement, typically on the horizontal plane.
     virtual void Move(const FInputActionValue& InputValue);
 
     // view direction, typically by modifying the camera's rotation.
     virtual void Look(const FInputActionValue& InputValue);
+
+    // view direction, typically by modifying the camera's rotation.
+    virtual void Sprint(const FInputActionValue& InputValue);
+
+    // view direction, typically by modifying the camera's rotation.
+    virtual void Crouch(const FInputActionValue& InputValue);
+
+    // view direction, typically by modifying the camera's rotation.
+    virtual void Slide(const FInputActionValue& InputValue);
 
 };
