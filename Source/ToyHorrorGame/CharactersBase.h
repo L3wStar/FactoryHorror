@@ -22,6 +22,8 @@ protected:
     // Called when the game starts or when the character is spawned.
     virtual void BeginPlay() override;
 
+    bool isSprinting = false;
+
 public:
     // Called every frame. DeltaTime is the time elapsed since the last frame.
     virtual void Tick(float DeltaTime) override;

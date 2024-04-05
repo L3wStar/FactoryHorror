@@ -4,6 +4,7 @@
 #include "EnhancedInputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Math/RotationMatrix.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "EnhancedInput/Public/EnhancedInputComponent.h"
 
 // Constructor for ACharactersBase. This is called when an instance of the class is created.
@@ -118,9 +119,38 @@ void ACharactersBase::Look(const FInputActionValue& InputValue)
     }
 }
 
+
 void ACharactersBase::Sprint(const FInputActionValue& InputValue)
 {
+    // Assuming SprintMultiplier is a variable in your character class.
+    const float SprintMultiplier = 1.7f;
+    float OriginalMaxWalkSpeed = GetCharacterMovement()->MaxWalkSpeed;
+
+    // Toggle sprinting state when the sprint key is pressed.
+    if (InputValue.Get<float>() > 0.0f)
+    {
+        isSprinting = !isSprinting; // Toggle sprinting state
+    }
+
+    // Update character's movement speed based on sprinting state.
+    if (isSprinting)
+    {
+        // Increase the character's movement speed when sprinting.
+        GetCharacterMovement()->MaxWalkSpeed *= SprintMultiplier;
+    }
+    else
+    {
+        // Restore the character's movement speed to the original max walk speed when not sprinting.
+        GetCharacterMovement()->MaxWalkSpeed = OriginalMaxWalkSpeed;
+    }
 }
+
+
+
+
+
+
+
 
 void ACharactersBase::Crouch(const FInputActionValue& InputValue)
 {
