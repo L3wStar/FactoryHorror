@@ -9,16 +9,26 @@
 
 // Constructor for ACharactersBase. This is called when an instance of the class is created.
 ACharactersBase::ACharactersBase()
+    : CurrentDeltaTime(0.0f) // Initialize CurrentDeltaTime to zero
 {
     // Enables the actor to tick every frame.
     PrimaryActorTick.bCanEverTick = true;
 
     // Create and initialize the CameraComponent. This camera will be the player's eyes in the game.
     Camera = CreateAbstractDefaultSubobject<UCameraComponent>(TEXT("Player Camera"));
+
     // Attaches the camera to the RootComponent of the character, so it follows the character's movement.
     Camera->SetupAttachment(RootComponent);
+
     // The camera's rotation will follow the controller's rotation (e.g., mouse movement).
     Camera->bUsePawnControlRotation = true;
+
+    GroundFriction = 1.0f; // Adjust as needed
+
+    BunnyhopMultiplier = 1.0f; // Adjust as needed
+
+    bIsBunnyhopping = false;
+
 }
 
 
@@ -28,6 +38,7 @@ void ACharactersBase::BeginPlay()
     // Always call the base class BeginPlay first!
     Super::BeginPlay();
 }
+
 // Called every frame.
 void ACharactersBase::Tick(float DeltaTime)
 {
@@ -37,6 +48,7 @@ void ACharactersBase::Tick(float DeltaTime)
     // Store the current delta time
     CurrentDeltaTime = DeltaTime;
 }
+
 // Placeholder for a death function. Define what happens when the character dies inside this function.
 void ACharactersBase::death()
 {
@@ -90,48 +102,13 @@ void ACharactersBase::Crouch(const FInputActionValue& InputValue)
 {
 }
 
-// Function to handle movement based on input values using the provided formula.
 void ACharactersBase::Move(const FInputActionValue& InputValue)
 {
-    // Extract the 2D vector from the input value
-    FVector2D InputVector = InputValue.Get<FVector2D>();
-
-    // Ensure the character has a valid controller before proceeding.
-    if (IsValid(Controller))
-    {
-        // Get the controller's rotation, but zero out pitch and roll for pure yaw movement.
-        const FRotator Rotation = Controller->GetControlRotation();
-        const FRotator YawRotation(0, Rotation.Yaw, 0);
-
-        // Calculate forward and right direction vectors based on the yaw rotation.
-        const FVector ForwardDirection = FRotationMatrix(YawRotation).GetScaledAxis(EAxis::X);
-        const FVector RightDirection = FRotationMatrix(YawRotation).GetScaledAxis(EAxis::Y);
-
-        // Calculate acceleration direction based on the input vector.
-        FVector AccelerationDirection = InputVector.Y * ForwardDirection + InputVector.X * RightDirection;
-
-        // Calculate the dot product of current velocity and acceleration direction.
-        float ProjVel = FVector::DotProduct(GetCharacterMovement()->Velocity, AccelerationDirection);
-
-        // Calculate the magnitude of current velocity.
-        float CurrentSpeed = GetCharacterMovement()->Velocity.Size();
-
-        // Calculate the maximum possible velocity in the direction of acceleration.
-        float MaxVelocity = AccelerationMagnitude * FMath::Cos(FMath::DegreesToRadians(Angle));
-
-        // Calculate the acceleration velocity.
-        float AccelVel = Acceleration * CurrentDeltaTime;
-
-        // If necessary, truncate the acceleration velocity so the projection of velocity onto acceleration does not exceed the maximum velocity.
-        if (ProjVel + AccelVel > MaxVelocity)
-            AccelVel = MaxVelocity - ProjVel;
-
-        // Add the adjusted acceleration velocity to the current velocity to get the new velocity.
-        FVector NewVelocity = GetCharacterMovement()->Velocity + AccelVel * AccelerationDirection;
-
-        // Set the new velocity.
-        GetCharacterMovement()->Velocity = NewVelocity;
-    }
 }
+   
+
+
+
+
 
 

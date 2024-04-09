@@ -86,6 +86,16 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
     float Angle = 45.0f; // Example value, adjust as needed
 
-    float CurrentDeltaTime;
+    float CurrentDeltaTime; // Declare a member variable to store delta time
+
+    bool bIsBunnyhopping;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float GroundFriction = 1.0f;
+
+    // Initialize BunnyhopMultiplier to a default value
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float BunnyhopMultiplier = 1.0f;
+
 
 };
