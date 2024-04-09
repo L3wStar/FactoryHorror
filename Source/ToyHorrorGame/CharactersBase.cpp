@@ -33,6 +33,9 @@ void ACharactersBase::Tick(float DeltaTime)
 {
     // Always call the base class Tick to ensure any parent class logic is executed.
     Super::Tick(DeltaTime);
+
+    // Store the current delta time
+    CurrentDeltaTime = DeltaTime;
 }
 // Placeholder for a death function. Define what happens when the character dies inside this function.
 void ACharactersBase::death()
@@ -55,35 +58,42 @@ void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
         {
             // Add the input mapping context with a priority of 0.
             // Ensure you have a valid reference to your inputMappingContext variable here.
-            Subsystem->AddMappingContext(inputMapping, 0);
+            Subsystem->AddMappingContext(InputMapping, 0);
         }
     }
-
-
-    // Bind the jump action. When the "Jump" input is pressed, the ACharactersBase::Jump function is called.
-    PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharactersBase::Jump);
 
     // Attempt to cast the PlayerInputComponent to UEnhancedInputComponent, which supports enhanced input actions.
     if (UEnhancedInputComponent* enhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
     {
         // Bind the enhanced input actions to their respective functions.
         // These bindings listen for Triggered events and then call the respective methods.
-        enhancedInputComponent->BindAction(inputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
-        enhancedInputComponent->BindAction(inputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
-        enhancedInputComponent->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
-        enhancedInputComponent->BindAction(inputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Slide);
-        enhancedInputComponent->BindAction(inputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Crouch);
-        enhancedInputComponent->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Sprint);
+        enhancedInputComponent->BindAction(InputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
+        enhancedInputComponent->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
+        enhancedInputComponent->BindAction(InputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
+        enhancedInputComponent->BindAction(InputToCrouchSlide, ETriggerEvent::Triggered, this, &ACharactersBase::Crouch);
+        enhancedInputComponent->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::Sprint);
     }
 
     
 }
 
 
-// Function to handle movement based on input values. This translates input into character movement.
+void ACharactersBase::Sprint(const FInputActionValue& InputValue)
+{
+}
+
+void ACharactersBase::Look(const FInputActionValue& InputValue)
+{
+}
+
+void ACharactersBase::Crouch(const FInputActionValue& InputValue)
+{
+}
+
+// Function to handle movement based on input values using the provided formula.
 void ACharactersBase::Move(const FInputActionValue& InputValue)
 {
-    // Extract the 2D vector from the input value.
+    // Extract the 2D vector from the input value
     FVector2D InputVector = InputValue.Get<FVector2D>();
 
     // Ensure the character has a valid controller before proceeding.
@@ -97,65 +107,31 @@ void ACharactersBase::Move(const FInputActionValue& InputValue)
         const FVector ForwardDirection = FRotationMatrix(YawRotation).GetScaledAxis(EAxis::X);
         const FVector RightDirection = FRotationMatrix(YawRotation).GetScaledAxis(EAxis::Y);
 
-        // Add movement input along the forward and right directions, scaled by the input vector.
-        AddMovementInput(ForwardDirection, InputVector.Y);
-        AddMovementInput(RightDirection, InputVector.X);
-    }
-}
+        // Calculate acceleration direction based on the input vector.
+        FVector AccelerationDirection = InputVector.Y * ForwardDirection + InputVector.X * RightDirection;
 
-// Function to handle looking around based on input values. This adjusts the camera's/viewpoint's rotation.
-void ACharactersBase::Look(const FInputActionValue& InputValue)
-{
-    // Extract the 2D vector from the input value, representing yaw and pitch changes.
-    FVector2D InputVector = InputValue.Get<FVector2D>();
+        // Calculate the dot product of current velocity and acceleration direction.
+        float ProjVel = FVector::DotProduct(GetCharacterMovement()->Velocity, AccelerationDirection);
 
-    // Ensure the character has a valid controller before adjusting look direction.
-    if (IsValid(Controller))
-    {
-        // Add yaw (horizontal rotation) input based on the X component of the input vector.
-        AddControllerYawInput(InputVector.X);
-        // Add pitch (vertical rotation) input based on the Y component of the input vector.
-        AddControllerPitchInput(InputVector.Y);
-    }
-}
+        // Calculate the magnitude of current velocity.
+        float CurrentSpeed = GetCharacterMovement()->Velocity.Size();
 
+        // Calculate the maximum possible velocity in the direction of acceleration.
+        float MaxVelocity = AccelerationMagnitude * FMath::Cos(FMath::DegreesToRadians(Angle));
 
-void ACharactersBase::Sprint(const FInputActionValue& InputValue)
-{
-    // Assuming SprintMultiplier is a variable in your character class.
-    const float SprintMultiplier = 1.7f;
-    float OriginalMaxWalkSpeed = GetCharacterMovement()->MaxWalkSpeed;
+        // Calculate the acceleration velocity.
+        float AccelVel = Acceleration * CurrentDeltaTime;
 
-    // Toggle sprinting state when the sprint key is pressed.
-    if (InputValue.Get<float>() > 0.0f)
-    {
-        isSprinting = !isSprinting; // Toggle sprinting state
-    }
+        // If necessary, truncate the acceleration velocity so the projection of velocity onto acceleration does not exceed the maximum velocity.
+        if (ProjVel + AccelVel > MaxVelocity)
+            AccelVel = MaxVelocity - ProjVel;
 
-    // Update character's movement speed based on sprinting state.
-    if (isSprinting)
-    {
-        // Increase the character's movement speed when sprinting.
-        GetCharacterMovement()->MaxWalkSpeed *= SprintMultiplier;
-    }
-    else
-    {
-        // Restore the character's movement speed to the original max walk speed when not sprinting.
-        GetCharacterMovement()->MaxWalkSpeed = OriginalMaxWalkSpeed;
+        // Add the adjusted acceleration velocity to the current velocity to get the new velocity.
+        FVector NewVelocity = GetCharacterMovement()->Velocity + AccelVel * AccelerationDirection;
+
+        // Set the new velocity.
+        GetCharacterMovement()->Velocity = NewVelocity;
     }
 }
 
 
-
-
-
-
-
-
-void ACharactersBase::Crouch(const FInputActionValue& InputValue)
-{
-}
-
-void ACharactersBase::Slide(const FInputActionValue& InputValue)
-{
-}

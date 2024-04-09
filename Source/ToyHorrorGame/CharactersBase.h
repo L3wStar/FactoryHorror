@@ -11,85 +11,81 @@ class TOYHORRORGAME_API ACharactersBase : public ACharacter
 {
     GENERATED_BODY()
 
-    // Declares a new character class for your game. This class is derived from ACharacter,
-    // which is the base class for character entities in Unreal Engine.
-
 public:
-    // Constructor for the character class. Initializes default values.
     ACharactersBase();
 
 protected:
-    // Called when the game starts or when the character is spawned.
     virtual void BeginPlay() override;
 
-    bool isSprinting = false;
-
-public:
-    // Called every frame. DeltaTime is the time elapsed since the last frame.
-    virtual void Tick(float DeltaTime) override;
-
-    // This function is intended to handle the character's death logic.
+    // Function to handle the character's death logic.
     UFUNCTION(BlueprintCallable, Category = "Character")
     virtual void death();
 
-    // Sets up player input components. This is where you bind input events to functions.
-    virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent);
+    // Called every frame.
+    virtual void Tick(float DeltaTime) override;
+
+    // Sets up player input components.
+    virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
 
 protected:
-    // Health property of the character. Editable in the Unreal Editor and readable in Blueprints.
+    // Health property of the character.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta = (AllowPrivateAccess = "true"))
     float Health;
 
+    // Stamina property of the character.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina", meta = (AllowPrivateAccess = "true"))
     float Stamina;
 
-    // This camera is typically used to control the player's viewpoint.
+    // Camera component for the player's viewpoint.
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
     class UCameraComponent* Camera;
 
-
-    // Allows for binding actions like jumping, moving, looking, etc.
+    // Input mapping context for enhanced input.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputMappingContext* inputMapping;
+    class UInputMappingContext* InputMapping;
 
-    // Input action for jumping. Configurable.
+    // Input actions for various character actions.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputAction* inputToJumping;
+    class UInputAction* InputToJumping;
 
-    // Input action for movement. This allows the character to move around in the game world.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputAction* inputToMovement;
+    class UInputAction* InputToMovement;
 
-    // Input action for looking around. This changes the direction the character is facing.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputAction* inputToLooking;
+    class UInputAction* InputToLooking;
 
-    // Input action for looking around. This changes the direction the character is facing.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputAction* inputToSprinting;
+    class UInputAction* InputToSprinting;
 
-    // Input action for looking around. This changes the direction the character is facing.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputAction* inputToCrouching;
-
-    // Input action for looking around. This changes the direction the character is facing.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputAction* inputToSliding;
+    class UInputAction* InputToCrouchSlide;
 
 
-    // into character movement, typically on the horizontal plane.
+    // Function to handle character movement.
     virtual void Move(const FInputActionValue& InputValue);
 
-    // view direction, typically by modifying the camera's rotation.
+    // Function to handle looking around.
     virtual void Look(const FInputActionValue& InputValue);
 
-    // view direction, typically by modifying the camera's rotation.
+    // Function to handle sprinting.
     virtual void Sprint(const FInputActionValue& InputValue);
 
-    // view direction, typically by modifying the camera's rotation.
+    // Function to handle crouching.
     virtual void Crouch(const FInputActionValue& InputValue);
 
-    // view direction, typically by modifying the camera's rotation.
-    virtual void Slide(const FInputActionValue& InputValue);
+    // Example declaration of Acceleration as a member variable of the ACharactersBase class.
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float Acceleration = 1000.0f; // Example value, adjust as needed
+
+    // Example declaration of AccelerationMagnitude as a member variable of the ACharactersBase class.
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float AccelerationMagnitude = 1000.0f; // Example value, adjust as needed
+
+    // Example declaration of Angle as a member variable of the ACharactersBase class.
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float Angle = 45.0f; // Example value, adjust as needed
+
+    float CurrentDeltaTime;
 
 };
