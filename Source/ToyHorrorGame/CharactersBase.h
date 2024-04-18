@@ -74,6 +74,10 @@ protected:
     // Function to handle crouching.
     virtual void Crouch(const FInputActionValue& InputValue);
 
+    virtual void Jump(const FInputActionValue& InputValue);
+
+
+
     // Example declaration of Acceleration as a member variable of the ACharactersBase class.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
     float Acceleration = 1000.0f; // Example value, adjust as needed

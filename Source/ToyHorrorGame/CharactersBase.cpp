@@ -37,6 +37,19 @@ void ACharactersBase::BeginPlay()
 {
     // Always call the base class BeginPlay first!
     Super::BeginPlay();
+
+    //Add inputMappinhg
+
+    if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
+    {
+        // get local player subsystem
+        if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
+        {
+            //add context
+            Subsystem->AddMappingContext(InputMapping, 0);
+
+        }
+    }
 }
 
 // Called every frame.
@@ -73,17 +86,14 @@ void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
             Subsystem->AddMappingContext(InputMapping, 0);
         }
     }
-
-    // Attempt to cast the PlayerInputComponent to UEnhancedInputComponent, which supports enhanced input actions.
-    if (UEnhancedInputComponent* enhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
+    if (UEnhancedInputComponent* Input = CastChecked<UEnhancedInputComponent>(PlayerInputComponent))
     {
-        // Bind the enhanced input actions to their respective functions.
-        // These bindings listen for Triggered events and then call the respective methods.
-        enhancedInputComponent->BindAction(InputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
-        enhancedInputComponent->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
-        enhancedInputComponent->BindAction(InputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
-        enhancedInputComponent->BindAction(InputToCrouchSlide, ETriggerEvent::Triggered, this, &ACharactersBase::Crouch);
-        enhancedInputComponent->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::Sprint);
+        Input->BindAction(InputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
+        Input->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::Sprint);
+        Input->BindAction(InputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
+        Input->BindAction(InputToCrouchSlide, ETriggerEvent::Triggered, this, &ACharactersBase::Crouch);
+        Input->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
+
     }
 
     
@@ -94,18 +104,48 @@ void ACharactersBase::Sprint(const FInputActionValue& InputValue)
 {
 }
 
-void ACharactersBase::Look(const FInputActionValue& InputValue)
-{
-}
-
 void ACharactersBase::Crouch(const FInputActionValue& InputValue)
 {
 }
 
+void ACharactersBase::Jump(const FInputActionValue& InputValue)
+{
+    ACharacter::Jump();
+}
+
 void ACharactersBase::Move(const FInputActionValue& InputValue)
 {
+    FVector2D InputVector = InputValue.Get<FVector2D>();
+
+    if (IsValid(Controller))
+    {
+        //Forward Dir
+        const FRotator Rotation = Controller->GetControlRotation();
+        const FRotator YawRotation(0, Rotation.Yaw, 0);
+
+        const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
+        const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
+
+        //Add Movement
+        AddMovementInput(ForwardDirection, InputVector.Y);
+        AddMovementInput(RightDirection, InputVector.X);
+
+
+    }
 }
-   
+
+void ACharactersBase::Look(const FInputActionValue& InputValue)
+{
+    FVector2D InputVector = InputValue.Get<FVector2D>();
+
+    if (IsValid(Controller))
+    {
+        AddControllerYawInput(InputVector.X);
+        AddControllerPitchInput(InputVector.Y);
+    }
+
+}
+
 
 
 
