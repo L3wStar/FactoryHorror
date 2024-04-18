@@ -9,7 +9,7 @@
 
 // Constructor for ACharactersBase. This is called when an instance of the class is created.
 ACharactersBase::ACharactersBase()
-    : CurrentDeltaTime(0.0f) // Initialize CurrentDeltaTime to zero
+    : currentDeltaTime(0.0f) // Initialize CurrentDeltaTime to zero
 {
     // Enables the actor to tick every frame.
     PrimaryActorTick.bCanEverTick = true;
@@ -23,15 +23,15 @@ ACharactersBase::ACharactersBase()
     // The camera's rotation will follow the controller's rotation (e.g., mouse movement).
     Camera->bUsePawnControlRotation = true;
 
-    GroundFriction = 1.0f; // Adjust as needed
-
-    BunnyhopMultiplier = 1.0f; // Adjust as needed
+    //Set Varis Adjust as needed
+    groundFriction = 1.0f; 
+    bunnyhopMultiplier = 1.0f;
+    acceleration = 1000.0f; 
+    accelerationMagnitude = 1000.0f;
 
     bIsBunnyhopping = false;
 
 }
-
-
 // Called when the game starts or when the character is spawned.
 void ACharactersBase::BeginPlay()
 {
@@ -59,7 +59,9 @@ void ACharactersBase::Tick(float DeltaTime)
     Super::Tick(DeltaTime);
 
     // Store the current delta time
-    CurrentDeltaTime = DeltaTime;
+    currentDeltaTime = DeltaTime;
+
+    UpdateStamina();
 }
 
 // Placeholder for a death function. Define what happens when the character dies inside this function.
@@ -67,7 +69,6 @@ void ACharactersBase::death()
 {
     // Death logic goes here.
 }
-
 
 // Setup player input bindings. This function is overridden from ACharacter.
 void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -86,17 +87,70 @@ void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 }
 
 
+
+//Running
 void ACharactersBase::StartSprint(const FInputActionValue& InputValue)
 {
-    GetCharacterMovement()->MaxWalkSpeed = RunSpeed;
+    if (bHasStamina)
+    {
+        GetCharacterMovement()->MaxWalkSpeed = runSpeed;
+
+        if(GetVelocity().Size() >= 0.5)
+        {
+            bIsRunning = true;
+        }
+        else
+        {
+            bIsRunning = false;
+        }
+    }
+
 }
 
 void ACharactersBase::EndSprint(const FInputActionValue& InputValue)
 {
-    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+    GetCharacterMovement()->MaxWalkSpeed = walkSpeed;
+    bIsRunning = false;
+}
+
+void ACharactersBase::UpdateStamina()
+{
+    if (bIsRunning)
+    {
+        currentStamina -= staminaDrainTime;
+        currentRefillDelayTime = delayBeforeRefill;
+    }
+
+    if (!bIsRunning && currentStamina < maxStamina) 
+    {
+        if (currentStamina <= 0)
+        {
+            currentRefillDelayTime--;
+            if (currentRefillDelayTime <= 0)
+            {
+                currentStamina += staminaRefillTime;
+            }
+        }
+        else
+        {
+            currentStamina += staminaRefillTime;
+        }
+    }
+
+    if (currentStamina <= 0)
+    {
+        bHasStamina = false;
+        EndSprint(false);
+    }
+    else
+    {
+        bHasStamina = true;
+    }
 
 }
 
+
+// Movements
 void ACharactersBase::Crouch(const FInputActionValue& InputValue)
 {
 }
@@ -105,7 +159,6 @@ void ACharactersBase::Jump(const FInputActionValue& InputValue)
 {
     ACharacter::Jump();
 }
-
 
 void ACharactersBase::Move(const FInputActionValue& InputValue)
 {
