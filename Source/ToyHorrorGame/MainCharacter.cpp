@@ -7,6 +7,8 @@ AMainCharacter::AMainCharacter()
     : ACharactersBase() 
 {
     Health = 100;
+    Stamina = 100;
+
    // baseMouseSensitivity = 45.0f;
 
 }
@@ -19,9 +21,8 @@ void AMainCharacter::SetupPlayerInputComponent(class UInputComponent* PlayerInpu
     // Bind enhanced input actions to functions.
     if (UEnhancedInputComponent* Input = Cast<UEnhancedInputComponent>(PlayerInputComponent))
     {
-        Input->BindAction(inputToMovement, ETriggerEvent::Triggered, this, &AMainCharacter::Move);
-        Input->BindAction(inputToLooking, ETriggerEvent::Triggered, this, &AMainCharacter::Look);
-        Input->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &AMainCharacter::Jump);
+        Input->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &AMainCharacter::Look);
+        //Input->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &AMainCharacter::Jump);
     }
 }
 
