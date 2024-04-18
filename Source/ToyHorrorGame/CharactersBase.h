@@ -17,7 +17,15 @@ public:
 protected:
     virtual void BeginPlay() override;
 
+<<<<<<< HEAD
     // Function to handle the character's death logic.
+=======
+public:
+    // Called every frame. DeltaTime is the time elapsed since the last frame.
+    virtual void Tick(float DeltaTime) override;
+
+    // This function is intended to handle the character's death logic.
+>>>>>>> parent of ae9290e (SprintFixed)
     UFUNCTION(BlueprintCallable, Category = "Character")
     virtual void death();
 

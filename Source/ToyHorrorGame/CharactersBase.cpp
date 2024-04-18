@@ -4,7 +4,6 @@
 #include "EnhancedInputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Math/RotationMatrix.h"
-#include "GameFramework/CharacterMovementComponent.h"
 #include "EnhancedInput/Public/EnhancedInputComponent.h"
 
 // Constructor for ACharactersBase. This is called when an instance of the class is created.
@@ -90,14 +89,59 @@ void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 }
 
 
+<<<<<<< HEAD
+=======
+// Function to handle movement based on input values. This translates input into character movement.
+void ACharactersBase::Move(const FInputActionValue& InputValue)
+{
+    // Extract the 2D vector from the input value.
+    FVector2D InputVector = InputValue.Get<FVector2D>();
+
+    // Ensure the character has a valid controller before proceeding.
+    if (IsValid(Controller))
+    {
+        // Get the controller's rotation, but zero out pitch and roll for pure yaw movement.
+        const FRotator Rotation = Controller->GetControlRotation();
+        const FRotator YawRotation(0, Rotation.Yaw, 0);
+
+        // Calculate forward and right direction vectors based on the yaw rotation.
+        const FVector ForwardDirection = FRotationMatrix(YawRotation).GetScaledAxis(EAxis::X);
+        const FVector RightDirection = FRotationMatrix(YawRotation).GetScaledAxis(EAxis::Y);
+
+        // Add movement input along the forward and right directions, scaled by the input vector.
+        AddMovementInput(ForwardDirection, InputVector.Y);
+        AddMovementInput(RightDirection, InputVector.X);
+    }
+}
+
+// Function to handle looking around based on input values. This adjusts the camera's/viewpoint's rotation.
+void ACharactersBase::Look(const FInputActionValue& InputValue)
+{
+    // Extract the 2D vector from the input value, representing yaw and pitch changes.
+    FVector2D InputVector = InputValue.Get<FVector2D>();
+
+    // Ensure the character has a valid controller before adjusting look direction.
+    if (IsValid(Controller))
+    {
+        // Add yaw (horizontal rotation) input based on the X component of the input vector.
+        AddControllerYawInput(InputVector.X);
+        // Add pitch (vertical rotation) input based on the Y component of the input vector.
+        AddControllerPitchInput(InputVector.Y);
+    }
+}
+
+>>>>>>> parent of ae9290e (SprintFixed)
 void ACharactersBase::Sprint(const FInputActionValue& InputValue)
 {
 }
 
+<<<<<<< HEAD
 void ACharactersBase::Look(const FInputActionValue& InputValue)
 {
 }
 
+=======
+>>>>>>> parent of ae9290e (SprintFixed)
 void ACharactersBase::Crouch(const FInputActionValue& InputValue)
 {
 }
