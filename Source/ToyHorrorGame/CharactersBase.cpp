@@ -72,36 +72,29 @@ void ACharactersBase::death()
 // Setup player input bindings. This function is overridden from ACharacter.
 void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
-    // Always call the base class SetupPlayerInputComponent first!
     Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-    // Attempt to get the APlayerController from the Controller property.
-    if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
-    {
-        // Attempt to get the UEnhancedInputLocalPlayerSubsystem for the current player.
-        if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
-        {
-            // Add the input mapping context with a priority of 0.
-            // Ensure you have a valid reference to your inputMappingContext variable here.
-            Subsystem->AddMappingContext(InputMapping, 0);
-        }
-    }
     if (UEnhancedInputComponent* Input = CastChecked<UEnhancedInputComponent>(PlayerInputComponent))
     {
         Input->BindAction(InputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
-        Input->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::Sprint);
+        Input->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::StartSprint);
+        Input->BindAction(InputToSprinting, ETriggerEvent::Completed, this, &ACharactersBase::EndSprint);
         Input->BindAction(InputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
         Input->BindAction(InputToCrouchSlide, ETriggerEvent::Triggered, this, &ACharactersBase::Crouch);
         Input->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
-
     }
-
-    
 }
 
 
-void ACharactersBase::Sprint(const FInputActionValue& InputValue)
+void ACharactersBase::StartSprint(const FInputActionValue& InputValue)
 {
+    GetCharacterMovement()->MaxWalkSpeed = RunSpeed;
+}
+
+void ACharactersBase::EndSprint(const FInputActionValue& InputValue)
+{
+    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+
 }
 
 void ACharactersBase::Crouch(const FInputActionValue& InputValue)
@@ -112,6 +105,7 @@ void ACharactersBase::Jump(const FInputActionValue& InputValue)
 {
     ACharacter::Jump();
 }
+
 
 void ACharactersBase::Move(const FInputActionValue& InputValue)
 {

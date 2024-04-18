@@ -68,15 +68,21 @@ protected:
     // Function to handle looking around.
     virtual void Look(const FInputActionValue& InputValue);
 
-    // Function to handle sprinting.
-    virtual void Sprint(const FInputActionValue& InputValue);
-
     // Function to handle crouching.
     virtual void Crouch(const FInputActionValue& InputValue);
 
+    //Handle Jump
     virtual void Jump(const FInputActionValue& InputValue);
 
+    // Function to handle sprinting.
+    virtual void StartSprint(const FInputActionValue& InputValue);
+    virtual void EndSprint(const FInputActionValue& InputValue);
 
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float WalkSpeed;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float RunSpeed;
 
     // Example declaration of Acceleration as a member variable of the ACharactersBase class.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
