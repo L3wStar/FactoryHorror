@@ -121,20 +121,40 @@ void ACharactersBase::UpdateStamina()
         currentRefillDelayTime = delayBeforeRefill;
     }
 
-    if (!bIsRunning && currentStamina < maxStamina) 
+    if (!bIsRunning && currentStamina < maxStamina)
     {
         if (currentStamina <= 0)
         {
-            currentRefillDelayTime--;
-            if (currentRefillDelayTime <= 0)
+            // Check if the player is moving
+            if (GetVelocity().Size() >= 0.5)
             {
-                currentStamina += staminaRefillTime;
+                currentRefillDelayTime--;
+                if (currentRefillDelayTime <= 0)
+                {
+                    currentStamina += staminaRefillTimeMoving;
+                }
+            }
+            else
+            {
+                currentRefillDelayTime--;
+                if (currentRefillDelayTime <= 0)
+                {
+                    currentStamina += staminaRefillTime;
+                }
+
+            }
+        } else
+        {
+            if (GetVelocity().Size() >= 0.5)
+            {
+              currentStamina += staminaRefillTimeMoving;
+            }
+            else
+            {
+                    currentStamina += staminaRefillTime;
             }
         }
-        else
-        {
-            currentStamina += staminaRefillTime;
-        }
+
     }
 
     if (currentStamina <= 0)

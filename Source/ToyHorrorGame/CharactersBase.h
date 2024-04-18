@@ -93,6 +93,9 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
     float staminaRefillTime;
 
+     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float staminaRefillTimeMoving;
+
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
     float delayBeforeRefill;
 
