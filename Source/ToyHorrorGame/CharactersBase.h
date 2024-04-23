@@ -31,8 +31,8 @@ protected:
 
 
 protected:
-    // Health property of the character.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta = (AllowPrivateAccess = "true"))
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
     float Health;
 
     // Camera component for the player's viewpoint.
@@ -67,14 +67,16 @@ protected:
     virtual void Look(const FInputActionValue& InputValue);
 
     // Function to handle crouching.
-    virtual void Crouch(const FInputActionValue& InputValue);
+    virtual void startCrouch(const FInputActionValue& InputValue);
+    virtual void endCrouch(const FInputActionValue& InputValue);
+
 
     //Handle Jump
     virtual void Jump(const FInputActionValue& InputValue);
 
     // Function to handle sprinting.
-    virtual void StartSprint(const FInputActionValue& InputValue);
-    virtual void EndSprint(const FInputActionValue& InputValue);
+    virtual void startSprint(const FInputActionValue& InputValue);
+    virtual void endSprint(const FInputActionValue& InputValue);
    // virtual void SetHasStaminaTrue();
 
   
@@ -108,8 +110,14 @@ protected:
     UPROPERTY(BlueprintReadOnly, Category = "Stamina")
     bool bIsRunning;
 
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bIsCrouching;
+
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
     float walkSpeed;
+
+      UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float crouchSpeed;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
     float runSpeed;

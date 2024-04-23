@@ -31,6 +31,12 @@ ACharactersBase::ACharactersBase()
 
     bIsBunnyhopping = false;
 
+    // enable crouching
+    if (GetMovementComponent())
+    {
+        GetMovementComponent()->GetNavAgentPropertiesRef().bCanCrouch = true;
+    }
+
 }
 // Called when the game starts or when the character is spawned.
 void ACharactersBase::BeginPlay()
@@ -78,10 +84,11 @@ void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
     if (UEnhancedInputComponent* Input = CastChecked<UEnhancedInputComponent>(PlayerInputComponent))
     {
         Input->BindAction(InputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
-        Input->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::StartSprint);
-        Input->BindAction(InputToSprinting, ETriggerEvent::Completed, this, &ACharactersBase::EndSprint);
+        Input->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::startSprint);
+        Input->BindAction(InputToSprinting, ETriggerEvent::Completed, this, &ACharactersBase::endSprint);
         Input->BindAction(InputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
-        Input->BindAction(InputToCrouchSlide, ETriggerEvent::Triggered, this, &ACharactersBase::Crouch);
+        Input->BindAction(InputToCrouchSlide, ETriggerEvent::Triggered, this, &ACharactersBase::startCrouch);
+        Input->BindAction(InputToCrouchSlide, ETriggerEvent::Completed, this, &ACharactersBase::endCrouch);
         Input->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
     }
 }
@@ -89,9 +96,9 @@ void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 
 
 //Running
-void ACharactersBase::StartSprint(const FInputActionValue& InputValue)
+void ACharactersBase::startSprint(const FInputActionValue& InputValue)
 {
-    if (bHasStamina)
+    if (bHasStamina && !bIsCrouching)
     {
         GetCharacterMovement()->MaxWalkSpeed = runSpeed;
 
@@ -107,7 +114,7 @@ void ACharactersBase::StartSprint(const FInputActionValue& InputValue)
 
 }
 
-void ACharactersBase::EndSprint(const FInputActionValue& InputValue)
+void ACharactersBase::endSprint(const FInputActionValue& InputValue)
 {
     GetCharacterMovement()->MaxWalkSpeed = walkSpeed;
     bIsRunning = false;
@@ -160,7 +167,7 @@ void ACharactersBase::UpdateStamina()
     if (currentStamina <= 0)
     {
         bHasStamina = false;
-        EndSprint(false);
+        endSprint(false);
     }
     else
     {
@@ -171,8 +178,22 @@ void ACharactersBase::UpdateStamina()
 
 
 // Movements
-void ACharactersBase::Crouch(const FInputActionValue& InputValue)
+void ACharactersBase::startCrouch(const FInputActionValue& InputValue)
 {
+    bIsCrouching = true;
+    GetCharacterMovement()->MaxWalkSpeed = crouchSpeed;
+    Crouch();
+    bIsRunning = false;
+
+}
+
+
+
+void ACharactersBase::endCrouch(const FInputActionValue& InputValue)
+{
+    bIsCrouching = false;
+    GetCharacterMovement()->MaxWalkSpeed = walkSpeed;
+    UnCrouch();
 }
 
 void ACharactersBase::Jump(const FInputActionValue& InputValue)
