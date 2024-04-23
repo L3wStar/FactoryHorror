@@ -7,6 +7,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "EnhancedInput/Public/EnhancedInputComponent.h"
 
+
 // Constructor for ACharactersBase. This is called when an instance of the class is created.
 ACharactersBase::ACharactersBase()
     : currentDeltaTime(0.0f) // Initialize CurrentDeltaTime to zero
@@ -23,14 +24,6 @@ ACharactersBase::ACharactersBase()
     // The camera's rotation will follow the controller's rotation (e.g., mouse movement).
     Camera->bUsePawnControlRotation = true;
 
-    //Set Varis Adjust as needed
-    groundFriction = 1.0f; 
-    bunnyhopMultiplier = 1.0f;
-    acceleration = 1000.0f; 
-    accelerationMagnitude = 1000.0f;
-
-    bIsBunnyhopping = false;
-
     // enable crouching
     if (GetMovementComponent())
     {
@@ -43,8 +36,6 @@ void ACharactersBase::BeginPlay()
 {
     // Always call the base class BeginPlay first!
     Super::BeginPlay();
-
-    //Add inputMappinhg
 
     if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
     {
@@ -68,6 +59,8 @@ void ACharactersBase::Tick(float DeltaTime)
     currentDeltaTime = DeltaTime;
 
     UpdateStamina();
+
+   
 }
 
 // Placeholder for a death function. Define what happens when the character dies inside this function.
@@ -86,13 +79,13 @@ void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
         Input->BindAction(InputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
         Input->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::startSprint);
         Input->BindAction(InputToSprinting, ETriggerEvent::Completed, this, &ACharactersBase::endSprint);
-        Input->BindAction(InputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
+        Input->BindAction(InputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::startJump);
+        Input->BindAction(InputToJumping, ETriggerEvent::Completed, this, &ACharactersBase::endJump);
         Input->BindAction(InputToCrouchSlide, ETriggerEvent::Triggered, this, &ACharactersBase::startCrouch);
         Input->BindAction(InputToCrouchSlide, ETriggerEvent::Completed, this, &ACharactersBase::endCrouch);
         Input->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
     }
 }
-
 
 
 //Running
@@ -176,7 +169,6 @@ void ACharactersBase::UpdateStamina()
 
 }
 
-
 // Movements
 void ACharactersBase::startCrouch(const FInputActionValue& InputValue)
 {
@@ -187,18 +179,11 @@ void ACharactersBase::startCrouch(const FInputActionValue& InputValue)
 
 }
 
-
-
 void ACharactersBase::endCrouch(const FInputActionValue& InputValue)
 {
     bIsCrouching = false;
     GetCharacterMovement()->MaxWalkSpeed = walkSpeed;
     UnCrouch();
-}
-
-void ACharactersBase::Jump(const FInputActionValue& InputValue)
-{
-    ACharacter::Jump();
 }
 
 void ACharactersBase::Move(const FInputActionValue& InputValue)
@@ -207,18 +192,16 @@ void ACharactersBase::Move(const FInputActionValue& InputValue)
 
     if (IsValid(Controller))
     {
-        //Forward Dir
+        // Forward Direction
         const FRotator Rotation = Controller->GetControlRotation();
         const FRotator YawRotation(0, Rotation.Yaw, 0);
 
         const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
         const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
 
-        //Add Movement
+        // Add Movement
         AddMovementInput(ForwardDirection, InputVector.Y);
         AddMovementInput(RightDirection, InputVector.X);
-
-
     }
 }
 
@@ -228,10 +211,11 @@ void ACharactersBase::Look(const FInputActionValue& InputValue)
 
     if (IsValid(Controller))
     {
+        // Handle Mouse Input for Camera
         AddControllerYawInput(InputVector.X);
         AddControllerPitchInput(InputVector.Y);
-    }
 
+    }
 }
 
 
@@ -239,4 +223,59 @@ void ACharactersBase::Look(const FInputActionValue& InputValue)
 
 
 
+
+
+void ACharactersBase::startJump(const FInputActionValue& InputValue)
+{
+    // Call the base class jump function
+    Super::Jump();
+
+    // Set the hop speed when the player jumps
+    if (!hasLooped)
+    {
+        bHopSpeed = walkSpeed;
+    }
+    else
+    {
+        bHopSpeed += bHopSpeed * 1.2f; // Increase by 1.7
+        GetCharacterMovement()->MaxWalkSpeed = bHopSpeed;
+    }
+
+    // Increase air control for smoother movement while jumping
+    GetCharacterMovement()->AirControl = 2.0f; // You can adjust this value as needed
+
+}
+
+void ACharactersBase::endJump(const FInputActionValue& InputValue)
+{
+    // Call the base class stop jump function
+    Super::StopJumping();
+}
+
+void ACharactersBase::Landed(const FHitResult& Hit)
+{
+    Super::Landed(Hit);
+
+    // Check if LastLandedTime has reached or gone below 0
+    if (LastLandedTime <= 0.0f)
+    {
+        // If LastLandedTime has reached or gone below 0, reset it to 100.5 seconds
+        LastLandedTime = 100.5f;
+    }
+
+    // Check if the player jumps again within the window
+    if (LastLandedTime <= 0.0f)
+    {
+        // If the player jumps again within the window, increase bHopSpeed by 10%
+        bHopSpeed += bHopSpeed * 1.1f;
+        hasLooped = true;
+    }
+    else
+    {
+        // If the player doesn't jump again within the window, reset bHopSpeed and hasLooped
+        bHopSpeed = 0.0f;
+        hasLooped = false;
+        GetCharacterMovement()->AirControl = 0.0f;
+    }
+}
 

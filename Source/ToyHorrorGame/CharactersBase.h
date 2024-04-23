@@ -32,6 +32,9 @@ protected:
 
 protected:
 
+
+    float LastLandedTime = 0.0f; // Variable to store the time when the character last landed
+
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
     float Health;
 
@@ -72,7 +75,15 @@ protected:
 
 
     //Handle Jump
-    virtual void Jump(const FInputActionValue& InputValue);
+    virtual void startJump(const FInputActionValue& InputValue);
+    virtual void endJump(const FInputActionValue& InputValue);
+    void Landed(const FHitResult& Hit);
+    bool bJustJumpedBeforeLanding = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    bool hasLooped = false;
+
+    FVector jumpDirection = FVector::UpVector;
 
     // Function to handle sprinting.
     virtual void startSprint(const FInputActionValue& InputValue);
@@ -108,7 +119,10 @@ protected:
     bool bHasStamina;
 
     UPROPERTY(BlueprintReadOnly, Category = "Stamina")
-    bool bIsRunning;
+    bool bIsRunning; 
+    
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bIsJumping;
 
     UPROPERTY(BlueprintReadOnly, Category = "Stamina")
     bool bIsCrouching;
@@ -116,34 +130,20 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
     float walkSpeed;
 
-      UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
     float crouchSpeed;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float jumpStrength;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
     float runSpeed;
 
-    // Example declaration of Acceleration as a member variable of the ACharactersBase class.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float acceleration; // Example value, adjust as needed
-
-    // Example declaration of AccelerationMagnitude as a member variable of the ACharactersBase class.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float accelerationMagnitude; // Example value, adjust as needed
-
-    // Example declaration of Angle as a member variable of the ACharactersBase class.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float angle = 45.0f; // Example value, adjust as needed
+    float bHopSpeed;
 
     float currentDeltaTime; // Declare a member variable to store delta time
 
-    bool bIsBunnyhopping;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float groundFriction;
-
-    // Initialize BunnyhopMultiplier to a default value
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float bunnyhopMultiplier;
-
+  
 
 };
