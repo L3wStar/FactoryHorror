@@ -14,12 +14,21 @@ ACharactersBase::ACharactersBase()
 {
     // Enables the actor to tick every frame.
     PrimaryActorTick.bCanEverTick = true;
-
-    // Create and initialize the CameraComponent. This camera will be the player's eyes in the game.
+// Create the camera component
     Camera = CreateAbstractDefaultSubobject<UCameraComponent>(TEXT("Player Camera"));
 
-    // Attaches the camera to the RootComponent of the character, so it follows the character's movement.
-    Camera->SetupAttachment(RootComponent);
+    // Get the location of the head socket relative to the root component (assuming the root is the skeletal mesh component)
+    if (CharacterMesh && CharacterMesh->DoesSocketExist("HeadSocket"))
+    {
+        FVector HeadSocketLocation = CharacterMesh->GetSocketLocation("HeadSocket");
+
+        // Set the relative location of the camera to match the head socket
+        Camera->SetRelativeLocation(HeadSocketLocation);
+    }
+    else
+    {
+        Camera->SetupAttachment(RootComponent); // Assuming your character's root component is set properly
+    }
 
     // The camera's rotation will follow the controller's rotation (e.g., mouse movement).
     Camera->bUsePawnControlRotation = true;

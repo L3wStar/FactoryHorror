@@ -19,6 +19,9 @@ protected:
 
     FTimerHandle TimerHandle_Delay; // Declare TimerHandle_Delay as a private member variable};
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mesh")
+    USkeletalMeshComponent* CharacterMesh;
+
     // Function to handle the character's death logic.
     UFUNCTION(BlueprintCallable, Category = "Character")
     virtual void death();
@@ -38,9 +41,9 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
     float Health;
 
-    // Camera component for the player's viewpoint.
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
     class UCameraComponent* Camera;
+
 
     // Sensitivity and FOV variables
     UPROPERTY(EditAnywhere, Category = "Camera")
