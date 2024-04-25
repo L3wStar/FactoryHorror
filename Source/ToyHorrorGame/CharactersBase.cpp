@@ -205,24 +205,6 @@ void ACharactersBase::Move(const FInputActionValue& InputValue)
     }
 }
 
-void ACharactersBase::Look(const FInputActionValue& InputValue)
-{
-    FVector2D InputVector = InputValue.Get<FVector2D>();
-
-    if (IsValid(Controller))
-    {
-        // Handle Mouse Input for Camera
-        AddControllerYawInput(InputVector.X);
-        AddControllerPitchInput(InputVector.Y);
-
-    }
-}
-
-
-
-
-
-
 
 
 void ACharactersBase::startJump(const FInputActionValue& InputValue)
@@ -278,4 +260,48 @@ void ACharactersBase::Landed(const FHitResult& Hit)
         GetCharacterMovement()->AirControl = 0.0f;
     }
 }
+
+void ACharactersBase::Look(const FInputActionValue& InputValue)
+{
+    FVector2D InputVector = InputValue.Get<FVector2D>();
+
+    if (IsValid(Controller))
+    {
+        // Calculate sensitivity scaling factor based on the current CameraSensitivity value
+        float SensitivityScale = FMath::Clamp(CameraSensitivity / 50.0f, 0.1f, 2.0f);
+
+        // Apply scaled input values to camera rotation
+        AddControllerYawInput(InputVector.X * SensitivityScale);
+        AddControllerPitchInput(InputVector.Y * SensitivityScale);
+    }
+}
+
+
+// Function to set sensitivity
+void ACharactersBase::SetCameraSensitivity(float NewSensitivity)
+{
+    CameraSensitivity = NewSensitivity;
+}
+
+// Function to set FOV
+void ACharactersBase::SetFOV(float NewFOV)
+{
+    if (Camera)
+    {
+        // Clamp FOV value between 30 and 90
+        float ClampedFOV = FMath::Clamp(NewFOV, 30.0f, 90.0f);
+
+        // Calculate the interpolation factor based on the normalized FOV value between 30 and 90
+        float InterpFactor = (ClampedFOV - 30.0f) / (90.0f - 30.0f);
+
+        // Interpolate between two FOV values, e.g., 60 and 90
+        float TargetFOV = FMath::Lerp(60.0f, 90.0f, InterpFactor);
+
+        // Set the camera's FOV
+        Camera->SetFieldOfView(TargetFOV);
+    }
+}
+
+
+
 
