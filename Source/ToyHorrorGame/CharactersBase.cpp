@@ -4,113 +4,310 @@
 #include "EnhancedInputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Math/RotationMatrix.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "EnhancedInput/Public/EnhancedInputComponent.h"
+
 
 // Constructor for ACharactersBase. This is called when an instance of the class is created.
 ACharactersBase::ACharactersBase()
+    : currentDeltaTime(0.0f) // Initialize CurrentDeltaTime to zero
 {
     // Enables the actor to tick every frame.
     PrimaryActorTick.bCanEverTick = true;
 
     // Create and initialize the CameraComponent. This camera will be the player's eyes in the game.
     Camera = CreateAbstractDefaultSubobject<UCameraComponent>(TEXT("Player Camera"));
+
     // Attaches the camera to the RootComponent of the character, so it follows the character's movement.
     Camera->SetupAttachment(RootComponent);
+
     // The camera's rotation will follow the controller's rotation (e.g., mouse movement).
     Camera->bUsePawnControlRotation = true;
-}
 
+    // enable crouching
+    if (GetMovementComponent())
+    {
+        GetMovementComponent()->GetNavAgentPropertiesRef().bCanCrouch = true;
+    }
+
+}
 
 // Called when the game starts or when the character is spawned.
 void ACharactersBase::BeginPlay()
 {
     // Always call the base class BeginPlay first!
     Super::BeginPlay();
+
+    if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
+    {
+        // get local player subsystem
+        if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
+        {
+            //add context
+            Subsystem->AddMappingContext(InputMapping, 0);
+
+        }
+    }
 }
+
 // Called every frame.
 void ACharactersBase::Tick(float DeltaTime)
 {
     // Always call the base class Tick to ensure any parent class logic is executed.
     Super::Tick(DeltaTime);
+
+    // Store the current delta time
+    currentDeltaTime = DeltaTime;
+
+    UpdateStamina();
+
+   
 }
+
 // Placeholder for a death function. Define what happens when the character dies inside this function.
 void ACharactersBase::death()
 {
     // Death logic goes here.
 }
 
-
 // Setup player input bindings. This function is overridden from ACharacter.
 void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
-    // Always call the base class SetupPlayerInputComponent first!
     Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-    // Attempt to get the APlayerController from the Controller property.
-    if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
+    if (UEnhancedInputComponent* Input = CastChecked<UEnhancedInputComponent>(PlayerInputComponent))
     {
-        // Attempt to get the UEnhancedInputLocalPlayerSubsystem for the current player.
-        if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
-        {
-            // Add the input mapping context with a priority of 0.
-            // Ensure you have a valid reference to your inputMappingContext variable here.
-            Subsystem->AddMappingContext(inputMapping, 0);
-        }
+        Input->BindAction(InputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
+        Input->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::startSprint);
+        Input->BindAction(InputToSprinting, ETriggerEvent::Completed, this, &ACharactersBase::endSprint);
+        Input->BindAction(InputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::startJump);
+        Input->BindAction(InputToJumping, ETriggerEvent::Completed, this, &ACharactersBase::endJump);
+        Input->BindAction(InputToCrouchSlide, ETriggerEvent::Triggered, this, &ACharactersBase::startCrouch);
+        Input->BindAction(InputToCrouchSlide, ETriggerEvent::Completed, this, &ACharactersBase::endCrouch);
+        Input->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
     }
-
-
-    // Bind the jump action. When the "Jump" input is pressed, the ACharactersBase::Jump function is called.
-    PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharactersBase::Jump);
-
-    // Attempt to cast the PlayerInputComponent to UEnhancedInputComponent, which supports enhanced input actions.
-    if (UEnhancedInputComponent* enhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
-    {
-        // Bind the enhanced input actions to their respective functions.
-        // These bindings listen for Triggered events and then call the respective methods.
-        enhancedInputComponent->BindAction(inputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
-        enhancedInputComponent->BindAction(inputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
-        enhancedInputComponent->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::Jump);
-    }
-
-    
 }
 
 
-// Function to handle movement based on input values. This translates input into character movement.
+//Running
+void ACharactersBase::startSprint(const FInputActionValue& InputValue)
+{
+    if (bHasStamina && !bIsCrouching)
+    {
+        GetCharacterMovement()->MaxWalkSpeed = runSpeed;
+
+        if(GetVelocity().Size() >= 0.5)
+        {
+            bIsRunning = true;
+        }
+        else
+        {
+            bIsRunning = false;
+        }
+    }
+
+}
+
+void ACharactersBase::endSprint(const FInputActionValue& InputValue)
+{
+    GetCharacterMovement()->MaxWalkSpeed = walkSpeed;
+    bIsRunning = false;
+}
+
+void ACharactersBase::UpdateStamina()
+{
+    if (bIsRunning)
+    {
+        currentStamina -= staminaDrainTime;
+        currentRefillDelayTime = delayBeforeRefill;
+    }
+
+    if (!bIsRunning && currentStamina < maxStamina)
+    {
+        if (currentStamina <= 0)
+        {
+            // Check if the player is moving
+            if (GetVelocity().Size() >= 0.5)
+            {
+                currentRefillDelayTime--;
+                if (currentRefillDelayTime <= 0)
+                {
+                    currentStamina += staminaRefillTimeMoving;
+                }
+            }
+            else
+            {
+                currentRefillDelayTime--;
+                if (currentRefillDelayTime <= 0)
+                {
+                    currentStamina += staminaRefillTime;
+                }
+
+            }
+        } else
+        {
+            if (GetVelocity().Size() >= 0.5)
+            {
+              currentStamina += staminaRefillTimeMoving;
+            }
+            else
+            {
+                    currentStamina += staminaRefillTime;
+            }
+        }
+
+    }
+
+    if (currentStamina <= 0)
+    {
+        bHasStamina = false;
+        endSprint(false);
+    }
+    else
+    {
+        bHasStamina = true;
+    }
+
+}
+
+// Movements
+void ACharactersBase::startCrouch(const FInputActionValue& InputValue)
+{
+    bIsCrouching = true;
+    GetCharacterMovement()->MaxWalkSpeed = crouchSpeed;
+    Crouch();
+    bIsRunning = false;
+
+}
+
+void ACharactersBase::endCrouch(const FInputActionValue& InputValue)
+{
+    bIsCrouching = false;
+    GetCharacterMovement()->MaxWalkSpeed = walkSpeed;
+    UnCrouch();
+}
+
 void ACharactersBase::Move(const FInputActionValue& InputValue)
 {
-    // Extract the 2D vector from the input value.
     FVector2D InputVector = InputValue.Get<FVector2D>();
 
-    // Ensure the character has a valid controller before proceeding.
     if (IsValid(Controller))
     {
-        // Get the controller's rotation, but zero out pitch and roll for pure yaw movement.
+        // Forward Direction
         const FRotator Rotation = Controller->GetControlRotation();
         const FRotator YawRotation(0, Rotation.Yaw, 0);
 
-        // Calculate forward and right direction vectors based on the yaw rotation.
-        const FVector ForwardDirection = FRotationMatrix(YawRotation).GetScaledAxis(EAxis::X);
-        const FVector RightDirection = FRotationMatrix(YawRotation).GetScaledAxis(EAxis::Y);
+        const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
+        const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
 
-        // Add movement input along the forward and right directions, scaled by the input vector.
+        // Add Movement
         AddMovementInput(ForwardDirection, InputVector.Y);
         AddMovementInput(RightDirection, InputVector.X);
     }
 }
 
-// Function to handle looking around based on input values. This adjusts the camera's/viewpoint's rotation.
-void ACharactersBase::Look(const FInputActionValue& InputValue)
-{
-    // Extract the 2D vector from the input value, representing yaw and pitch changes.
-    FVector2D InputVector = InputValue.Get<FVector2D>();
 
-    // Ensure the character has a valid controller before adjusting look direction.
-    if (IsValid(Controller))
+
+void ACharactersBase::startJump(const FInputActionValue& InputValue)
+{
+    // Call the base class jump function
+    Super::Jump();
+
+    // Set the hop speed when the player jumps
+    if (!hasLooped)
     {
-        // Add yaw (horizontal rotation) input based on the X component of the input vector.
-        AddControllerYawInput(InputVector.X);
-        // Add pitch (vertical rotation) input based on the Y component of the input vector.
-        AddControllerPitchInput(InputVector.Y);
+        bHopSpeed = walkSpeed;
+    }
+    else
+    {
+        bHopSpeed += bHopSpeed * 1.2f; // Increase by 1.7
+        GetCharacterMovement()->MaxWalkSpeed = bHopSpeed;
+    }
+
+    // Increase air control for smoother movement while jumping
+    GetCharacterMovement()->AirControl = 2.0f; // You can adjust this value as needed
+
+}
+
+void ACharactersBase::endJump(const FInputActionValue& InputValue)
+{
+    // Call the base class stop jump function
+    Super::StopJumping();
+}
+
+void ACharactersBase::Landed(const FHitResult& Hit)
+{
+    Super::Landed(Hit);
+
+    // Check if LastLandedTime has reached or gone below 0
+    if (LastLandedTime <= 0.0f)
+    {
+        // If LastLandedTime has reached or gone below 0, reset it to 100.5 seconds
+        LastLandedTime = 100.5f;
+    }
+
+    // Check if the player jumps again within the window
+    if (LastLandedTime <= 0.0f)
+    {
+        // If the player jumps again within the window, increase bHopSpeed by 10%
+        bHopSpeed += bHopSpeed * 1.1f;
+        hasLooped = true;
+    }
+    else
+    {
+        // If the player doesn't jump again within the window, reset bHopSpeed and hasLooped
+        bHopSpeed = 0.0f;
+        hasLooped = false;
+        GetCharacterMovement()->AirControl = 0.0f;
     }
 }
+
+void ACharactersBase::Look(const FInputActionValue& InputValue)
+{
+    FVector2D InputVector = InputValue.Get<FVector2D>();
+
+    if (IsValid(Controller))
+    {
+        // Calculate sensitivity scaling factor based on the current CameraSensitivity value
+        float SensitivityScale = FMath::Clamp(CameraSensitivity / 50.0f, 0.1f, 2.0f);
+
+        // Apply scaled input values to camera rotation
+        AddControllerYawInput(InputVector.X * SensitivityScale);
+        AddControllerPitchInput(InputVector.Y * SensitivityScale);
+    }
+}
+
+
+// Function to set sensitivity
+void ACharactersBase::SetCameraSensitivity(float NewSensitivity)
+{
+    CameraSensitivity = NewSensitivity;
+}
+
+float ACharactersBase::GetCameraSensitivity()
+{
+    return CameraSensitivity;
+}
+
+// Function to set FOV
+void ACharactersBase::SetFOV(float NewFOV)
+{
+    if (Camera)
+    {
+        // Clamp FOV value between 30 and 90
+        float ClampedFOV = FMath::Clamp(NewFOV, 30.0f, 90.0f);
+
+        // Calculate the interpolation factor based on the normalized FOV value between 30 and 90
+        float InterpFactor = (ClampedFOV - 30.0f) / (90.0f - 30.0f);
+
+        // Interpolate between two FOV values, e.g., 60 and 90
+        float TargetFOV = FMath::Lerp(60.0f, 90.0f, InterpFactor);
+
+        // Set the camera's FOV
+        Camera->SetFieldOfView(TargetFOV);
+    }
+}
+
+
+
+

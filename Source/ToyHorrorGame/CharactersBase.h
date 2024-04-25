@@ -11,58 +11,157 @@ class TOYHORRORGAME_API ACharactersBase : public ACharacter
 {
     GENERATED_BODY()
 
-    // Declares a new character class for your game. This class is derived from ACharacter,
-    // which is the base class for character entities in Unreal Engine.
-
 public:
-    // Constructor for the character class. Initializes default values.
     ACharactersBase();
 
+    // Sensitivity and FOV variables
+    UPROPERTY(EditAnywhere, Category = "Camera")
+    float CameraSensitivity = 20.0f;
+
+    UPROPERTY(EditAnywhere, Category = "Camera")
+    float DefaultFOV = 90.0f;
+
 protected:
-    // Called when the game starts or when the character is spawned.
     virtual void BeginPlay() override;
 
-public:
-    // Called every frame. DeltaTime is the time elapsed since the last frame.
-    virtual void Tick(float DeltaTime) override;
+    FTimerHandle TimerHandle_Delay; // Declare TimerHandle_Delay as a private member variable};
 
-    // This function is intended to handle the character's death logic.
+    // Function to handle the character's death logic.
     UFUNCTION(BlueprintCallable, Category = "Character")
     virtual void death();
 
-    // Sets up player input components. This is where you bind input events to functions.
-    virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent);
+    // Called every frame.
+    virtual void Tick(float DeltaTime) override;
+
+    // Sets up player input components.
+    virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
 
 protected:
-    // Health property of the character. Editable in the Unreal Editor and readable in Blueprints.
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Health", meta = (AllowPrivateAccess = "true"))
+
+
+    float LastLandedTime = 0.0f; // Variable to store the time when the character last landed
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
     float Health;
 
-    // This camera is typically used to control the player's viewpoint.
+    // Camera component for the player's viewpoint.
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
     class UCameraComponent* Camera;
 
+    // Function to set sensitivity
+    UFUNCTION(BlueprintCallable, Category = "Camera")
+    void SetCameraSensitivity(float NewSensitivity);
 
-    // Allows for binding actions like jumping, moving, looking, etc.
+    UFUNCTION(BlueprintCallable, Category = "Camera")
+    float GetCameraSensitivity();
+
+    // Function to set FOV
+    UFUNCTION(BlueprintCallable, Category = "Camera")
+    void SetFOV(float NewFOV);
+
+    // Function to handle looking around.
+    virtual void Look(const FInputActionValue& InputValue);
+
+    // Input mapping context for enhanced input.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputMappingContext* inputMapping;
+    class UInputMappingContext* InputMapping;
 
-    // Input action for jumping. Configurable.
+    // Input actions for various character actions.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputAction* inputToJumping;
+    class UInputAction* InputToJumping;
 
-    // Input action for movement. This allows the character to move around in the game world.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputAction* inputToMovement;
+    class UInputAction* InputToMovement;
 
-    // Input action for looking around. This changes the direction the character is facing.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
-    UInputAction* inputToLooking;
+    class UInputAction* InputToLooking;
 
-    // into character movement, typically on the horizontal plane.
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
+    class UInputAction* InputToSprinting;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
+    class UInputAction* InputToCrouchSlide;
+
+
+    // Function to handle character movement.
     virtual void Move(const FInputActionValue& InputValue);
 
-    // view direction, typically by modifying the camera's rotation.
-    virtual void Look(const FInputActionValue& InputValue);
+    // Function to handle crouching.
+    virtual void startCrouch(const FInputActionValue& InputValue);
+    virtual void endCrouch(const FInputActionValue& InputValue);
+
+
+    //Handle Jump
+    virtual void startJump(const FInputActionValue& InputValue);
+    virtual void endJump(const FInputActionValue& InputValue);
+    void Landed(const FHitResult& Hit);
+    bool bJustJumpedBeforeLanding = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    bool hasLooped = false;
+
+    FVector jumpDirection = FVector::UpVector;
+
+    // Function to handle sprinting.
+    virtual void startSprint(const FInputActionValue& InputValue);
+    virtual void endSprint(const FInputActionValue& InputValue);
+   // virtual void SetHasStaminaTrue();
+
+  
+    //Stamina
+    virtual void UpdateStamina();
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float maxStamina;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float currentStamina;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float staminaDrainTime;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float staminaRefillTime;
+
+     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float staminaRefillTimeMoving;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float delayBeforeRefill;
+
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    float currentRefillDelayTime;
+
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bHasStamina;
+
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bIsRunning; 
+    
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bIsJumping;
+
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bIsCrouching;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float walkSpeed;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float crouchSpeed;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float jumpStrength;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float runSpeed;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float bHopSpeed;
+
+    float currentDeltaTime; // Declare a member variable to store delta time
+
+  
 
 };
