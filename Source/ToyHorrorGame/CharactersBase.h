@@ -17,6 +17,8 @@ public:
 protected:
     virtual void BeginPlay() override;
 
+    FTimerHandle TimerHandle_Delay; // Declare TimerHandle_Delay as a private member variable};
+
     // Function to handle the character's death logic.
     UFUNCTION(BlueprintCallable, Category = "Character")
     virtual void death();
@@ -29,13 +31,12 @@ protected:
 
 
 protected:
-    // Health property of the character.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta = (AllowPrivateAccess = "true"))
-    float Health;
 
-    // Stamina property of the character.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina", meta = (AllowPrivateAccess = "true"))
-    float Stamina;
+
+    float LastLandedTime = 0.0f; // Variable to store the time when the character last landed
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
+    float Health;
 
     // Camera component for the player's viewpoint.
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
@@ -68,34 +69,81 @@ protected:
     // Function to handle looking around.
     virtual void Look(const FInputActionValue& InputValue);
 
-    // Function to handle sprinting.
-    virtual void Sprint(const FInputActionValue& InputValue);
-
     // Function to handle crouching.
-    virtual void Crouch(const FInputActionValue& InputValue);
+    virtual void startCrouch(const FInputActionValue& InputValue);
+    virtual void endCrouch(const FInputActionValue& InputValue);
 
-    // Example declaration of Acceleration as a member variable of the ACharactersBase class.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float Acceleration = 1000.0f; // Example value, adjust as needed
 
-    // Example declaration of AccelerationMagnitude as a member variable of the ACharactersBase class.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float AccelerationMagnitude = 1000.0f; // Example value, adjust as needed
-
-    // Example declaration of Angle as a member variable of the ACharactersBase class.
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float Angle = 45.0f; // Example value, adjust as needed
-
-    float CurrentDeltaTime; // Declare a member variable to store delta time
-
-    bool bIsBunnyhopping;
+    //Handle Jump
+    virtual void startJump(const FInputActionValue& InputValue);
+    virtual void endJump(const FInputActionValue& InputValue);
+    void Landed(const FHitResult& Hit);
+    bool bJustJumpedBeforeLanding = false;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float GroundFriction = 1.0f;
+    bool hasLooped = false;
 
-    // Initialize BunnyhopMultiplier to a default value
+    FVector jumpDirection = FVector::UpVector;
+
+    // Function to handle sprinting.
+    virtual void startSprint(const FInputActionValue& InputValue);
+    virtual void endSprint(const FInputActionValue& InputValue);
+   // virtual void SetHasStaminaTrue();
+
+  
+    //Stamina
+    virtual void UpdateStamina();
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float maxStamina;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float currentStamina;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float staminaDrainTime;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float staminaRefillTime;
+
+     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float staminaRefillTimeMoving;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stamina")
+    float delayBeforeRefill;
+
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    float currentRefillDelayTime;
+
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bHasStamina;
+
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bIsRunning; 
+    
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bIsJumping;
+
+    UPROPERTY(BlueprintReadOnly, Category = "Stamina")
+    bool bIsCrouching;
+
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-    float BunnyhopMultiplier = 1.0f;
+    float walkSpeed;
 
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float crouchSpeed;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float jumpStrength;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float runSpeed;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+    float bHopSpeed;
+
+    float currentDeltaTime; // Declare a member variable to store delta time
+
+  
 
 };
