@@ -8,7 +8,7 @@ AMainCharacter::AMainCharacter()
 {
     Health = 100;
 
-   // baseMouseSensitivity = 45.0f;
+   float baseMouseSensitivity = 45.0f;
 
 }
 
