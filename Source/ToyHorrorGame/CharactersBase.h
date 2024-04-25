@@ -42,6 +42,24 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
     class UCameraComponent* Camera;
 
+    // Sensitivity and FOV variables
+    UPROPERTY(EditAnywhere, Category = "Camera")
+    float CameraSensitivity = 1.0f;
+
+    UPROPERTY(EditAnywhere, Category = "Camera")
+    float DefaultFOV = 90.0f;
+
+    // Function to set sensitivity
+    UFUNCTION(BlueprintCallable, Category = "Camera")
+    void SetCameraSensitivity(float NewSensitivity);
+
+    // Function to set FOV
+    UFUNCTION(BlueprintCallable, Category = "Camera")
+    void SetFOV(float NewFOV);
+
+    // Function to handle looking around.
+    virtual void Look(const FInputActionValue& InputValue);
+
     // Input mapping context for enhanced input.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnhancedInput")
     class UInputMappingContext* InputMapping;
@@ -65,9 +83,6 @@ protected:
 
     // Function to handle character movement.
     virtual void Move(const FInputActionValue& InputValue);
-
-    // Function to handle looking around.
-    virtual void Look(const FInputActionValue& InputValue);
 
     // Function to handle crouching.
     virtual void startCrouch(const FInputActionValue& InputValue);
