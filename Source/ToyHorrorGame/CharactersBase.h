@@ -14,6 +14,13 @@ class TOYHORRORGAME_API ACharactersBase : public ACharacter
 public:
     ACharactersBase();
 
+    // Sensitivity and FOV variables
+    UPROPERTY(EditAnywhere, Category = "Camera")
+    float CameraSensitivity = 20.0f;
+
+    UPROPERTY(EditAnywhere, Category = "Camera")
+    float DefaultFOV = 90.0f;
+
 protected:
     virtual void BeginPlay() override;
 
@@ -42,16 +49,12 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
     class UCameraComponent* Camera;
 
-    // Sensitivity and FOV variables
-    UPROPERTY(EditAnywhere, Category = "Camera")
-    float CameraSensitivity = 1.0f;
-
-    UPROPERTY(EditAnywhere, Category = "Camera")
-    float DefaultFOV = 90.0f;
-
     // Function to set sensitivity
     UFUNCTION(BlueprintCallable, Category = "Camera")
     void SetCameraSensitivity(float NewSensitivity);
+
+    UFUNCTION(BlueprintCallable, Category = "Camera")
+    float GetCameraSensitivity();
 
     // Function to set FOV
     UFUNCTION(BlueprintCallable, Category = "Camera")

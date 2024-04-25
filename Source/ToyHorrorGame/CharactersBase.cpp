@@ -31,6 +31,7 @@ ACharactersBase::ACharactersBase()
     }
 
 }
+
 // Called when the game starts or when the character is spawned.
 void ACharactersBase::BeginPlay()
 {
@@ -281,6 +282,11 @@ void ACharactersBase::Look(const FInputActionValue& InputValue)
 void ACharactersBase::SetCameraSensitivity(float NewSensitivity)
 {
     CameraSensitivity = NewSensitivity;
+}
+
+float ACharactersBase::GetCameraSensitivity()
+{
+    return CameraSensitivity;
 }
 
 // Function to set FOV
