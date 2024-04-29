@@ -14,17 +14,13 @@ class TOYHORRORGAME_API ACharactersBase : public ACharacter
 public:
     ACharactersBase();
 
-    // Sensitivity and FOV variables
-    UPROPERTY(EditAnywhere, Category = "Camera")
-    float CameraSensitivity = 20.0f;
-
-    UPROPERTY(EditAnywhere, Category = "Camera")
-    float DefaultFOV = 90.0f;
-
 protected:
     virtual void BeginPlay() override;
 
     FTimerHandle TimerHandle_Delay; // Declare TimerHandle_Delay as a private member variable};
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mesh")
+    USkeletalMeshComponent* CharacterMesh;
 
     // Function to handle the character's death logic.
     UFUNCTION(BlueprintCallable, Category = "Character")
@@ -45,16 +41,20 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
     float Health;
 
-    // Camera component for the player's viewpoint.
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
     class UCameraComponent* Camera;
+
+
+    // Sensitivity and FOV variables
+    UPROPERTY(EditAnywhere, Category = "Camera")
+    float CameraSensitivity = 1.0f;
+
+    UPROPERTY(EditAnywhere, Category = "Camera")
+    float DefaultFOV = 90.0f;
 
     // Function to set sensitivity
     UFUNCTION(BlueprintCallable, Category = "Camera")
     void SetCameraSensitivity(float NewSensitivity);
-
-    UFUNCTION(BlueprintCallable, Category = "Camera")
-    float GetCameraSensitivity();
 
     // Function to set FOV
     UFUNCTION(BlueprintCallable, Category = "Camera")
