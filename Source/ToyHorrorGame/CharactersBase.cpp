@@ -26,7 +26,7 @@ ACharactersBase::ACharactersBase()
      mainCamera->SetupAttachment(SpringArmComp, USpringArmComponent::SocketName); // Attach camera to the spring arm.
 
     // Set the spring arm's attachment to the NeckSocket.
-    SpringArmComp->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetNotIncludingScale, FName("NeckSocket"));
+    SpringArmComp->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetNotIncludingScale, FName("HeadSocket"));
 
 
     // The camera's rotation will follow the controller's rotation (e.g., mouse movement).
