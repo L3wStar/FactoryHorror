@@ -94,35 +94,39 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
     int roomCount = 0;
 
-
+    //variants
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         int mapSize = 13;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         TSubclassOf<AARoom> roomStart;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> roomSmall;
+        TSubclassOf<AARoom> oneXOne1;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> roomSmall1;
+        TSubclassOf<AARoom> oneXOne2;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> roomSmall2;
-
+        TSubclassOf<AARoom> oneXOne3;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> roomMedium;
+        TSubclassOf<AARoom> oneXOne4;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> roomMedium1;
+        TSubclassOf<AARoom> oneXOne5;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> roomMedium2;
-
+        TSubclassOf<AARoom> oneXOne6;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> roomLarge;
+        TSubclassOf<AARoom> oneXOne7;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> roomLarge1;
+        TSubclassOf<AARoom> twoXTwo;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> roomLarge2;
+        TSubclassOf<AARoom> threeXThree1;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> twoXThree;
+        TSubclassOf<AARoom> threeXThree2;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> threeXTwo;
+        TSubclassOf<AARoom> twoXThree1;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> twoXThree2;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> threeXTwo1;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> threeXTwo2;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         TSubclassOf<AARoom> oneXTwo;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
@@ -132,7 +136,9 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
         TSubclassOf<AARoom> oneXThree;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-        TSubclassOf<AARoom> fiveXFive;
+        TSubclassOf<AARoom> fiveXFive1;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+        TSubclassOf<AARoom> fiveXFive2;
 
 
 protected:
