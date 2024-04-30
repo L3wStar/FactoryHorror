@@ -44,7 +44,7 @@ protected:
     USpringArmComponent* SpringArmComp;
 
     // Camera component for the player's viewpoint.
-    UPROPERTY(VisibleAnywhere)
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
     class UCameraComponent* mainCamera;
 
 protected:
