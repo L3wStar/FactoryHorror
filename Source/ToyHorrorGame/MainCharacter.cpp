@@ -17,6 +17,12 @@ void AMainCharacter::SetupPlayerInputComponent(class UInputComponent* PlayerInpu
     // Call the parent implementation to ensure any base class bindings are set up.
     Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+    // Bind enhanced input actions to functions.
+    if (UEnhancedInputComponent* Input = Cast<UEnhancedInputComponent>(PlayerInputComponent))
+    {
+        Input->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &AMainCharacter::Look);
+        //Input->BindAction(inputToJumping, ETriggerEvent::Triggered, this, &AMainCharacter::Jump);
+    }
 }
 
 void AMainCharacter::BeginPlay()

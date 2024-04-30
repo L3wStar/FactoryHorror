@@ -16,6 +16,9 @@ public:
 
 protected:
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Mesh")
+        class USkeletalMeshComponent* MainCharacterMesh;
+
 private:
 
     virtual void BeginPlay() override;
