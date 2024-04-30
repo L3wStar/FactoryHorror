@@ -4,7 +4,10 @@
 #include "GameFramework/Character.h"
 #include "InputActionValue.h"
 #include "InputAction.h"
+#include <GameFramework/SpringArmComponent.h>
+#include "Camera/CameraComponent.h"
 #include "CharactersBase.generated.h"
+
 
 UCLASS()
 class TOYHORRORGAME_API ACharactersBase : public ACharacter
@@ -20,7 +23,7 @@ public:
 
     UPROPERTY(EditAnywhere, Category = "Camera")
     float DefaultFOV = 90.0f;
-
+    
 protected:
     virtual void BeginPlay() override;
 
@@ -36,6 +39,13 @@ protected:
     // Sets up player input components.
     virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+    /* camera boom */
+    UPROPERTY(VisibleAnywhere)
+    USpringArmComponent* SpringArmComp;
+
+    // Camera component for the player's viewpoint.
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+    class UCameraComponent* mainCamera;
 
 protected:
 
@@ -45,9 +55,6 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
     float Health;
 
-    // Camera component for the player's viewpoint.
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
-    class UCameraComponent* Camera;
 
     // Function to set sensitivity
     UFUNCTION(BlueprintCallable, Category = "Camera")
