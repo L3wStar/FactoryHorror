@@ -15,14 +15,22 @@ ACharactersBase::ACharactersBase()
     // Enables the actor to tick every frame.
     PrimaryActorTick.bCanEverTick = true;
 
-    // Create and initialize the CameraComponent. This camera will be the player's eyes in the game.
-    Camera = CreateAbstractDefaultSubobject<UCameraComponent>(TEXT("Player Camera"));
+    // Create and initialize the SpringArmComponent.
+    SpringArmComp = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArmComp"));
+    SpringArmComp->SetupAttachment(RootComponent); // Attach spring arm to the root component of the character.
+    SpringArmComp->TargetArmLength = -30.0f; 
+     SpringArmComp->bUsePawnControlRotation = true; // Enable rotation based on controller input.
 
-    // Attaches the camera to the RootComponent of the character, so it follows the character's movement.
-    Camera->SetupAttachment(RootComponent);
+    // Create and initialize the CameraComponent. This camera will be the player's eyes in the game.
+     mainCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("mainCamera"));
+     mainCamera->SetupAttachment(SpringArmComp, USpringArmComponent::SocketName); // Attach camera to the spring arm.
+
+    // Set the spring arm's attachment to the NeckSocket.
+    SpringArmComp->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetNotIncludingScale, FName("Neck"));
+   
 
     // The camera's rotation will follow the controller's rotation (e.g., mouse movement).
-    Camera->bUsePawnControlRotation = true;
+    mainCamera->bUsePawnControlRotation = true;
 
     // enable crouching
     if (GetMovementComponent())
@@ -292,7 +300,7 @@ float ACharactersBase::GetCameraSensitivity()
 // Function to set FOV
 void ACharactersBase::SetFOV(float NewFOV)
 {
-    if (Camera)
+    if (mainCamera)
     {
         // Clamp FOV value between 30 and 90
         float ClampedFOV = FMath::Clamp(NewFOV, 30.0f, 90.0f);
@@ -304,7 +312,7 @@ void ACharactersBase::SetFOV(float NewFOV)
         float TargetFOV = FMath::Lerp(60.0f, 90.0f, InterpFactor);
 
         // Set the camera's FOV
-        Camera->SetFieldOfView(TargetFOV);
+        mainCamera->SetFieldOfView(TargetFOV);
     }
 }
 
