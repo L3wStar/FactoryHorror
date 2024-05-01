@@ -40,11 +40,11 @@ protected:
     virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
     /* camera boom */
-    UPROPERTY(VisibleAnywhere)
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
     USpringArmComponent* SpringArmComp;
 
     // Camera component for the player's viewpoint.
-    UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
     class UCameraComponent* mainCamera;
 
 protected:
