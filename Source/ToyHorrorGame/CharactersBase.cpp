@@ -88,9 +88,9 @@ void ACharactersBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
         Input->BindAction(InputToMovement, ETriggerEvent::Triggered, this, &ACharactersBase::Move);
         Input->BindAction(InputToSprinting, ETriggerEvent::Triggered, this, &ACharactersBase::startSprint);
         Input->BindAction(InputToSprinting, ETriggerEvent::Completed, this, &ACharactersBase::endSprint);
-        Input->BindAction(InputToJumping, ETriggerEvent::Triggered, this, &ACharactersBase::startJump);
+        Input->BindAction(InputToJumping, ETriggerEvent::Started, this, &ACharactersBase::startJump);
         Input->BindAction(InputToJumping, ETriggerEvent::Completed, this, &ACharactersBase::endJump);
-        Input->BindAction(InputToCrouchSlide, ETriggerEvent::Triggered, this, &ACharactersBase::startCrouch);
+        Input->BindAction(InputToCrouchSlide, ETriggerEvent::Started, this, &ACharactersBase::startCrouch);
         Input->BindAction(InputToCrouchSlide, ETriggerEvent::Completed, this, &ACharactersBase::endCrouch);
         Input->BindAction(InputToLooking, ETriggerEvent::Triggered, this, &ACharactersBase::Look);
     }
@@ -221,17 +221,6 @@ void ACharactersBase::startJump(const FInputActionValue& InputValue)
     // Call the base class jump function
     Super::Jump();
 
-    // Set the hop speed when the player jumps
-    if (!hasLooped)
-    {
-        bHopSpeed = walkSpeed;
-    }
-    else
-    {
-        bHopSpeed += bHopSpeed * 1.2f; // Increase by 1.7
-        GetCharacterMovement()->MaxWalkSpeed = bHopSpeed;
-    }
-
     // Increase air control for smoother movement while jumping
     GetCharacterMovement()->AirControl = 2.0f; // You can adjust this value as needed
 
@@ -246,28 +235,8 @@ void ACharactersBase::endJump(const FInputActionValue& InputValue)
 void ACharactersBase::Landed(const FHitResult& Hit)
 {
     Super::Landed(Hit);
+    GetCharacterMovement()->AirControl = 0.0f;
 
-    // Check if LastLandedTime has reached or gone below 0
-    if (LastLandedTime <= 0.0f)
-    {
-        // If LastLandedTime has reached or gone below 0, reset it to 100.5 seconds
-        LastLandedTime = 100.5f;
-    }
-
-    // Check if the player jumps again within the window
-    if (LastLandedTime <= 0.0f)
-    {
-        // If the player jumps again within the window, increase bHopSpeed by 10%
-        bHopSpeed += bHopSpeed * 1.1f;
-        hasLooped = true;
-    }
-    else
-    {
-        // If the player doesn't jump again within the window, reset bHopSpeed and hasLooped
-        bHopSpeed = 0.0f;
-        hasLooped = false;
-        GetCharacterMovement()->AirControl = 0.0f;
-    }
 }
 
 void ACharactersBase::Look(const FInputActionValue& InputValue)

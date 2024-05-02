@@ -23,6 +23,9 @@ public:
 
     UPROPERTY(EditAnywhere, Category = "Camera")
     float DefaultFOV = 90.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
+    float Health;
     
 protected:
     virtual void BeginPlay() override;
@@ -52,8 +55,7 @@ protected:
 
     float LastLandedTime = 0.0f; // Variable to store the time when the character last landed
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
-    float Health;
+
 
 
     // Function to set sensitivity
